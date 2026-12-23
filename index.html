@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="teal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritwik Dalmia · AI Engineer</title>
+  <meta name="description" content="Ritwik Dalmia is an AI engineer in Gurugram who builds agent platforms, LLM evaluation tooling and the backend that keeps them reliable. Includes a recruiter view, case studies, charts and writing.">
+  <meta name="author" content="Ritwik Dalmia">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ritwik Dalmia · AI Engineer">
+  <meta property="og:description" content="AI agents, LLM evaluation tooling, and the engineering that gets them into production.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <script>
+    /* Light is the default. Apply a saved theme, accent and ?view=recruiter before first paint. */
+    (function () {
+      var d = document.documentElement, s = {};
+      try { s = JSON.parse(localStorage.getItem('rd-prefs') || '{}') || {}; } catch (e) { s = {}; }
+      d.setAttribute('data-theme', s.theme === 'dark' ? 'dark' : 'light');
+      if (/^(teal|indigo|coral|rose)$/.test(s.accent || '')) d.setAttribute('data-accent', s.accent);
+      if (/[?&]view=recruiter(&|$)/.test(location.search)) d.setAttribute('data-mode', 'recruiter');
+    })();
+  </script>
+  <noscript><style>.case-dialog { position: static; display: block; width: auto; max-height: none; margin: 18px 0 0; } .dialog-close { display: none; }</style></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ritwik Dalmia",
+    "jobTitle": "Python Developer",
+    "description": "AI engineer building agent platforms and LLM evaluation tooling.",
+    "worksFor": { "@type": "Organization", "name": "PwC India" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
+    "email": "mailto:dalmiaritwik@gmail.com",
+    "sameAs": [
+      "https://github.com/ritwikdalmia",
+      "https://www.linkedin.com/in/dalmiaritwik",
+      "https://www.geeksforgeeks.org/profile/dalmiaritwik",
+      "https://medium.com/@dalmiaritwik"
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Amity University" },
+      { "@type": "CollegeOrUniversity", "name": "Sri Sri University" }
+    ],
+    "knowsAbout": ["AI agents", "LLM evaluation", "FastAPI", "Python", "NL2SQL"]
+  }
+  </script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-row">
+    <a class="logo" href="#top" aria-label="Ritwik Dalmia, back to top">RD<span aria-hidden="true">.</span></a>
+
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="headerMenu" aria-label="Menu">
+      <svg class="i"><use href="#i-menu"/></svg>
+    </button>
+
+    <div class="header-menu" id="headerMenu">
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#work" data-view="full">work</a>
+        <a href="#experience">experience</a>
+        <a href="#numbers">numbers</a>
+        <a href="#projects" data-view="full">projects</a>
+        <a href="#skills">skills</a>
+        <a href="#writing">writing</a>
+        <a href="#contact">contact</a>
+      </nav>
+      <div class="swatches" role="group" aria-label="Accent colour">
+        <button type="button" class="swatch" data-accent-set="teal" aria-pressed="true"><span class="sr">Teal</span></button>
+        <button type="button" class="swatch" data-accent-set="indigo" aria-pressed="false"><span class="sr">Indigo</span></button>
+        <button type="button" class="swatch" data-accent-set="coral" aria-pressed="false"><span class="sr">Coral</span></button>
+        <button type="button" class="swatch" data-accent-set="rose" aria-pressed="false"><span class="sr">Rose</span></button>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="view-switch" role="group" aria-label="Site view">
+        <button type="button" data-set-view="full" aria-pressed="true">Full<span class="vs-long"> site</span></button>
+        <button type="button" data-set-view="recruiter" aria-pressed="false">Recruiter<span class="vs-long"> view</span></button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="Dark theme">
+        <svg class="i i-moon"><use href="#i-moon"/></svg>
+        <svg class="i i-sun"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"><span class="road-fill"></span><span class="road-dot"></span></div>
+</header>
+
+<main id="main">
+
+  <!-- ============ RECRUITER SUMMARY (recruiter view + print) ============ -->
+  <section class="rsum wrap" data-view="recruiter" aria-labelledby="rsum-name">
+    <div class="rsum-head">
+      <div>
+        <h1 id="rsum-name" tabindex="-1">Ritwik Dalmia</h1>
+        <p class="rsum-role mono">AI Engineer · Agent platforms &amp; LLM evaluation · Gurugram, India</p>
+      </div>
+      <div class="rsum-actions no-print">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1u3lgzJXEgo5Qy1MgrhNW4WDYZR7OCiHi/view" target="_blank" rel="noopener noreferrer">résumé PDF <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <ul class="rsum-links">
+      <li><a href="mailto:dalmiaritwik@gmail.com">dalmiaritwik@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/dalmiaritwik">linkedin.com/in/dalmiaritwik</a></li>
+      <li><a href="https://github.com/ritwikdalmia">github.com/ritwikdalmia</a></li>
+    </ul>
+    <p class="rsum-summary">AI engineer with 2+ years building production Python systems. At PwC India I build agentic AI for a Google client team: I launched a multi-assistant agent platform on FastAPI, built LLM evaluation tooling, cut one agent’s LLM calls per query from five to two, and built a contract intelligence system that reached 90% extraction accuracy in a single iteration. Before that, at Cisco, I cut report load times from 10 minutes to under 30 seconds. MCA in Artificial Intelligence and four Claude certifications from Anthropic.</p>
+    <ul class="rsum-metrics">
+      <li><strong>74</strong><span>code changes authored in 2026, 69 of them merged</span></li>
+      <li><strong>91.5%</strong><span>of my assigned bugs closed (43 of 47)</span></li>
+      <li><strong>5 → 2</strong><span>LLM calls per query, about 40% fewer tokens</span></li>
+      <li><strong>2+ yrs</strong><span>shipping backend and AI systems in production</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ HERO (full site) ============ -->
+  <section class="hero wrap" data-view="full" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="status mono"><span class="dot" aria-hidden="true"></span>Gurugram, India · building AI agents at PwC India</p>
+      <h1 id="hero-title" tabindex="-1"><span class="l">I build <em>AI agents</em></span> <span class="l">and take them</span> <span class="l">to production.</span></h1>
+      <p class="focus">current focus: <mark>agent platforms and LLM evaluation</mark></p>
+      <p class="lede">I’m Ritwik Dalmia, an AI engineer. I build multi-assistant agent platforms, the evaluation tooling that shows whether their answers hold up, and the backend that keeps LLM calls fast, cheap and reliable. Before this: backend engineering at Cisco and NLP research with IIIT Delhi’s iHub Anubhuti.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">explore my work <svg class="i"><use href="#i-down"/></svg></a>
+        <a class="btn" href="mailto:dalmiaritwik@gmail.com">say hi <svg class="i"><use href="#i-mail"/></svg></a>
+        <button type="button" class="btn" data-set-view="recruiter">recruiter view <svg class="i"><use href="#i-up-right"/></svg></button>
+        <a class="btn" href="https://drive.google.com/file/d/1u3lgzJXEgo5Qy1MgrhNW4WDYZR7OCiHi/view" target="_blank" rel="noopener noreferrer">résumé PDF <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <ul class="stats">
+        <li><strong>74</strong><span>code changes authored in 2026</span></li>
+        <li><strong>91.5%</strong><span>of my assigned bugs closed</span></li>
+        <li><strong>5 → 2</strong><span>LLM calls per query, about 40% fewer tokens</span></li>
+      </ul>
+    </div>
+
+    <aside class="demo" aria-labelledby="demo-title">
+      <div class="demo-bar">
+        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="demo-title mono" id="demo-title">ask-your-data agent · demo</p>
+      </div>
+      <div class="demo-body" id="demoBody">
+        <p class="demo-q"><span class="mono demo-caret" aria-hidden="true">&gt;</span> <span id="demoQ">Which teams closed the most issues last month?</span></p>
+        <p class="demo-label mono">generated SQL</p>
+        <pre class="demo-sql"><code id="demoSql">SELECT team, COUNT(*) AS closed
+FROM issues
+WHERE status = 'CLOSED'
+  AND closed_date &gt;= DATE_SUB(
+        CURRENT_DATE(), INTERVAL 1 MONTH)
+GROUP BY team
+ORDER BY closed DESC
+LIMIT 4;</code></pre>
+        <p class="demo-label mono" id="demoUnit">result · issues closed</p>
+        <ul class="demo-chart" id="demoChart">
+          <li><span class="lbl">Platform</span><span class="track"><span class="fill" style="--v:100%"></span></span><span class="val">42</span></li>
+          <li><span class="lbl">Search</span><span class="track"><span class="fill" style="--v:74%"></span></span><span class="val">31</span></li>
+          <li><span class="lbl">Mobile</span><span class="track"><span class="fill" style="--v:57%"></span></span><span class="val">24</span></li>
+          <li><span class="lbl">Infra</span><span class="track"><span class="fill" style="--v:40%"></span></span><span class="val">17</span></li>
+        </ul>
+      </div>
+      <div class="demo-foot">
+        <button type="button" class="mono-btn" id="demoNext">try another question <svg class="i"><use href="#i-refresh"/></svg></button>
+        <p class="demo-note mono">illustration · made-up data</p>
+      </div>
+    </aside>
+
+    <p class="scroll-hint mono" aria-hidden="true">↓ scroll to explore</p>
+  </section>
+
+  <!-- ============ WORK: AI systems (full site) ============ -->
+  <section class="section wrap" id="work" data-view="full" aria-labelledby="work-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title">what I built, <em>and how it works.</em></h2>
+      <p class="sec-sub">Mostly AI agents and the tooling around them, much of it built at PwC India for a Google client team. Client systems are described without internal names or data, and the pictures are illustrations, not screenshots.</p>
+    </header>
+
+    <ul class="wgrid">
+      <li class="wcard reveal" style="--i:0">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-card" x="22" y="16" width="276" height="34" rx="12"/><circle class="s-acc" cx="42" cy="33" r="5"/><rect class="s-mute" x="56" y="29" width="118" height="8" rx="4"/>
+            <rect class="s-soft" x="22" y="62" width="62" height="42" rx="10"/><text class="s-txt" x="53" y="87" text-anchor="middle">issues</text>
+            <rect class="s-card" x="93" y="62" width="62" height="42" rx="10"/><text class="s-txt" x="124" y="87" text-anchor="middle">tasks</text>
+            <rect class="s-card" x="164" y="62" width="62" height="42" rx="10"/><text class="s-txt" x="195" y="87" text-anchor="middle">guides</text>
+            <rect class="s-card" x="235" y="62" width="63" height="42" rx="10"/><text class="s-txt" x="266.5" y="87" text-anchor="middle">quality</text>
+            <rect class="s-card" x="22" y="116" width="276" height="38" rx="12"/><rect class="s-acc" x="38" y="126" width="150" height="7" rx="3.5"/><rect class="s-mute" x="38" y="138" width="96" height="7" rx="3.5"/>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>01</span><span class="pill">Agent platform</span></p>
+          <h3>Multi-assistant agent platform</h3>
+          <p class="wcard-sum">A plugin-style platform that hosts four AI assistants for an operations team, from issue analytics to data-quality checks.</p>
+          <p class="wcard-status">In production · I launched the first version</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-platform" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:1">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <line class="s-axis" x1="160" y1="16" x2="160" y2="148"/>
+            <rect class="s-mute" x="114" y="22" width="46" height="16" rx="5"/><rect class="s-acc" x="160" y="22" width="104" height="16" rx="5"/>
+            <rect class="s-mute" x="90" y="48" width="70" height="16" rx="5"/><rect class="s-acc" x="160" y="48" width="72" height="16" rx="5"/>
+            <rect class="s-mute" x="130" y="74" width="30" height="16" rx="5"/><rect class="s-acc" x="160" y="74" width="118" height="16" rx="5"/>
+            <rect class="s-mute" x="72" y="100" width="88" height="16" rx="5"/><rect class="s-acc" x="160" y="100" width="40" height="16" rx="5"/>
+            <rect class="s-mute" x="108" y="126" width="52" height="16" rx="5"/><rect class="s-acc" x="160" y="126" width="90" height="16" rx="5"/>
+            <text class="s-sub" x="24" y="162">losses</text><text class="s-sub" x="296" y="162" text-anchor="end">wins</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>02</span><span class="pill">LLM evaluation</span></p>
+          <h3>Evaluation analytics and data-gap engine</h3>
+          <p class="wcard-sum">Turns evaluation runs into win and loss clusters, then analyses the data gaps behind them.</p>
+          <p class="wcard-status">In production · built the first version end to end</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-evals" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:2">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-card" x="22" y="22" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="31" width="168" height="6" rx="3"/><circle class="s-acc" cx="280" cy="34" r="11"/><path class="s-tick" d="M275 34l4 4 7-8"/>
+            <rect class="s-card" x="22" y="56" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="65" width="132" height="6" rx="3"/><circle class="s-acc" cx="280" cy="68" r="11"/><path class="s-tick" d="M275 68l4 4 7-8"/>
+            <rect class="s-card" x="22" y="90" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="99" width="186" height="6" rx="3"/><circle class="s-warn" cx="280" cy="102" r="11"/><path class="s-tick" d="M276 98l8 8M284 98l-8 8"/>
+            <rect class="s-card" x="22" y="124" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="133" width="110" height="6" rx="3"/><circle class="s-acc" cx="280" cy="136" r="11"/><path class="s-tick" d="M275 136l4 4 7-8"/>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>03</span><span class="pill">Grounding</span></p>
+          <h3>Answer and citation validator</h3>
+          <p class="wcard-sum">Splits an AI-generated answer into atomic claims, checks each one against its cited sources, and shows the result as an audit dashboard.</p>
+          <p class="wcard-status">Built · in review</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-validator" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:0">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <text class="s-sub" x="22" y="42">before</text>
+            <circle class="s-mute" cx="104" cy="38" r="13"/><circle class="s-mute" cx="140" cy="38" r="13"/><circle class="s-mute" cx="176" cy="38" r="13"/><circle class="s-mute" cx="212" cy="38" r="13"/><circle class="s-mute" cx="248" cy="38" r="13"/>
+            <text class="s-sub" x="22" y="90">after</text>
+            <circle class="s-acc" cx="104" cy="86" r="13"/><circle class="s-acc" cx="140" cy="86" r="13"/>
+            <rect class="s-soft" x="22" y="120" width="204" height="30" rx="15"/><text class="s-txt" x="124" y="140" text-anchor="middle">about 40% fewer tokens</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>04</span><span class="pill">LLM cost</span></p>
+          <h3>Five LLM calls down to two</h3>
+          <p class="wcard-sum">Reworked a metrics agent’s pipeline so each question needs two LLM calls instead of five.</p>
+          <p class="wcard-status">In production · about 40% fewer tokens</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-metrics" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:1">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-mute" x="22" y="16" width="276" height="34" rx="10"/><text class="s-txt" x="160" y="37" text-anchor="middle">one file · 1,400+ lines</text>
+            <path class="s-stroke" d="M160 56v14m-6-6 6 6 6-6"/>
+            <rect class="s-soft" x="22" y="80" width="84" height="30" rx="9"/><rect class="s-card" x="118" y="80" width="84" height="30" rx="9"/><rect class="s-card" x="214" y="80" width="84" height="30" rx="9"/>
+            <rect class="s-card" x="22" y="120" width="84" height="30" rx="9"/><rect class="s-card" x="118" y="120" width="84" height="30" rx="9"/><rect class="s-card" x="214" y="120" width="84" height="30" rx="9"/>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>05</span><span class="pill">Refactor</span></p>
+          <h3>AI extractor, taken apart</h3>
+          <p class="wcard-sum">Split a 1,400-line extraction monolith into focused modules and swapped headless-browser rendering for a rendering service.</p>
+          <p class="wcard-status">Shipped · I led the wider refactor</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-extractor" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:2">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-code" x="22" y="18" width="150" height="134" rx="12"/>
+            <rect class="s-kw" x="36" y="36" width="56" height="6" rx="3"/><rect class="s-codeink" x="36" y="52" width="104" height="6" rx="3"/><rect class="s-codeink" x="36" y="68" width="78" height="6" rx="3"/><rect class="s-str" x="36" y="84" width="112" height="6" rx="3"/><rect class="s-kw" x="36" y="100" width="64" height="6" rx="3"/><rect class="s-codeink" x="36" y="116" width="90" height="6" rx="3"/>
+            <rect class="s-acc" x="190" y="34" width="108" height="16" rx="5"/><rect class="s-acc" x="190" y="62" width="80" height="16" rx="5"/><rect class="s-acc" x="190" y="90" width="58" height="16" rx="5"/><rect class="s-acc" x="190" y="118" width="36" height="16" rx="5"/>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>06</span><span class="pill">Zero to one</span></p>
+          <h3>Ask-your-data agent</h3>
+          <p class="wcard-sum">The prototype that started it: plain-English questions about issue data in, SQL-backed charts out.</p>
+          <p class="wcard-status">Prototype, then production</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-askdata" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:0">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-card" x="36" y="14" width="150" height="142" rx="10"/>
+            <rect class="s-soft" x="46" y="45" width="130" height="16" rx="5"/><rect class="s-soft" x="46" y="109" width="130" height="16" rx="5"/>
+            <rect class="s-mute" x="52" y="34" width="96" height="6" rx="3"/><rect class="s-mute" x="52" y="50" width="116" height="6" rx="3"/><rect class="s-mute" x="52" y="66" width="104" height="6" rx="3"/><rect class="s-mute" x="52" y="82" width="116" height="6" rx="3"/><rect class="s-mute" x="52" y="98" width="70" height="6" rx="3"/><rect class="s-mute" x="52" y="114" width="110" height="6" rx="3"/><rect class="s-mute" x="52" y="130" width="88" height="6" rx="3"/>
+            <rect class="s-acc" x="204" y="42" width="88" height="24" rx="12"/><text class="s-ontxt" x="248" y="58" text-anchor="middle">clause</text>
+            <rect class="s-card" x="204" y="76" width="88" height="24" rx="12"/><text class="s-txt" x="248" y="92" text-anchor="middle">party</text>
+            <rect class="s-card" x="204" y="110" width="88" height="24" rx="12"/><text class="s-txt" x="248" y="126" text-anchor="middle">amended</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>07</span><span class="pill">Document AI</span></p>
+          <h3>Contract intelligence system</h3>
+          <p class="wcard-sum">Reads contracts and amendments, scans included, and pulls out clauses, labels and entities with an LLM. I led the AI and backend work.</p>
+          <p class="wcard-status">90% extraction accuracy in a single iteration</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-contracts" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:1">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-card" x="22" y="18" width="276" height="28" rx="10"/><circle class="s-acc" cx="42" cy="32" r="8"/><path class="s-tick" d="M38 32l3 3 5-6"/><text class="s-txt" x="60" y="36">signed sign-in</text>
+            <rect class="s-card" x="22" y="54" width="276" height="28" rx="10"/><circle class="s-acc" cx="42" cy="68" r="8"/><path class="s-tick" d="M38 68l3 3 5-6"/><text class="s-txt" x="60" y="72">usage analytics</text>
+            <rect class="s-card" x="22" y="90" width="276" height="28" rx="10"/><circle class="s-acc" cx="42" cy="104" r="8"/><path class="s-tick" d="M38 104l3 3 5-6"/><text class="s-txt" x="60" y="108">no user IDs in logs</text>
+            <rect class="s-card" x="22" y="126" width="276" height="28" rx="10"/><circle class="s-acc" cx="42" cy="140" r="8"/><path class="s-tick" d="M38 140l3 3 5-6"/><text class="s-txt" x="60" y="144">isolated tests</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>08</span><span class="pill">Production</span></p>
+          <h3>Reliability, sign-in and privacy</h3>
+          <p class="wcard-sum">The unglamorous half of an AI product: identity, usage analytics, privacy clean-up and the bugs that only show up in production.</p>
+          <p class="wcard-status">18 changes shipped</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-reliability" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:2">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <!-- three product tiles: a ring, a necklace, a pair of earrings -->
+            <rect class="s-card" x="22" y="14" width="84" height="84" rx="10"/><rect class="s-soft" x="30" y="22" width="68" height="44" rx="6"/><circle class="s-line" cx="64" cy="49" r="10"/><path class="s-acc" d="M64 29l6 6-6 6-6-6z"/><rect class="s-mute" x="30" y="74" width="46" height="6" rx="3"/><rect class="s-acc" x="30" y="85" width="26" height="6" rx="3"/>
+            <rect class="s-card" x="118" y="14" width="84" height="84" rx="10"/><rect class="s-soft" x="126" y="22" width="68" height="44" rx="6"/><path class="s-line" d="M144 29c0 25 32 25 32 0"/><path class="s-acc" d="M160 46l5 6-5 7-5-7z"/><rect class="s-mute" x="126" y="74" width="52" height="6" rx="3"/><rect class="s-acc" x="126" y="85" width="26" height="6" rx="3"/>
+            <rect class="s-card" x="214" y="14" width="84" height="84" rx="10"/><rect class="s-soft" x="222" y="22" width="68" height="44" rx="6"/><circle class="s-acc" cx="245" cy="31" r="2.5"/><path class="s-line" d="M245 34v6"/><ellipse class="s-acc2" cx="245" cy="48" rx="5" ry="7.5"/><circle class="s-acc" cx="267" cy="31" r="2.5"/><path class="s-line" d="M267 34v6"/><ellipse class="s-acc2" cx="267" cy="48" rx="5" ry="7.5"/><rect class="s-mute" x="222" y="74" width="40" height="6" rx="3"/><rect class="s-acc" x="222" y="85" width="26" height="6" rx="3"/>
+            <rect class="s-card" x="22" y="118" width="80" height="30" rx="15"/><text class="s-txt" x="62" y="138" text-anchor="middle">cart</text>
+            <path class="s-stroke" d="M108 133h10m-4-4 4 4-4 4"/>
+            <rect class="s-acc" x="124" y="118" width="80" height="30" rx="15"/><text class="s-ontxt" x="164" y="138" text-anchor="middle">paid</text>
+            <path class="s-stroke" d="M210 133h10m-4-4 4 4-4 4"/>
+            <rect class="s-card" x="226" y="118" width="72" height="30" rx="15"/><text class="s-txt" x="262" y="138" text-anchor="middle">shipped</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>09</span><span class="pill">Jewellery store</span></p>
+          <h3>Zevar and Zari</h3>
+          <p class="wcard-sum">A complete online jewellery store built end to end on Laravel: catalogue, admin panel, payments and delivery.</p>
+          <p class="wcard-status">zevarandzari.com</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-store" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:0">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-acc" x="22" y="22" width="46" height="16" rx="8"/><rect class="s-mute" x="78" y="26" width="204" height="8" rx="4"/>
+            <rect class="s-soft" x="22" y="48" width="46" height="16" rx="8"/><rect class="s-mute" x="78" y="52" width="168" height="8" rx="4"/>
+            <rect class="s-acc2" x="22" y="74" width="46" height="16" rx="8"/><rect class="s-mute" x="78" y="78" width="212" height="8" rx="4"/>
+            <rect class="s-mute" x="22" y="100" width="46" height="16" rx="8"/><rect class="s-mute" x="78" y="104" width="150" height="8" rx="4"/>
+            <rect class="s-soft" x="208" y="128" width="90" height="26" rx="13"/><text class="s-txt" x="253" y="145" text-anchor="middle">13 labels</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>10</span><span class="pill">NLP research</span></p>
+          <h3>Rhetorical roles in documents</h3>
+          <p class="wcard-sum">For a legal knowledge-management project, labeled the role each passage plays in a document, across 54,000 documents, to improve recommendations.</p>
+          <p class="wcard-status">Recommendations 25% more efficient</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-nlp" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:1">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <text class="s-sub" x="22" y="40">before</text><text class="s-txt" x="298" y="40" text-anchor="end">10 min</text><rect class="s-mute" x="22" y="48" width="276" height="20" rx="8"/>
+            <text class="s-sub" x="22" y="104">after</text><text class="s-txt" x="298" y="104" text-anchor="end">under 30 s</text><rect class="s-acc" x="22" y="112" width="18" height="20" rx="8"/>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>11</span><span class="pill">SQL performance</span></p>
+          <h3>Ten minutes to under thirty seconds</h3>
+          <p class="wcard-sum">Reports and dashboards over millions of records took ten minutes to load. I got them under thirty seconds.</p>
+          <p class="wcard-status">Cisco · 10,000+ lines of SQL tuned</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-sql" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+
+      <li class="wcard reveal" style="--i:2">
+        <div class="wcard-art" aria-hidden="true">
+          <svg class="art-svg" viewBox="0 0 320 170">
+            <rect class="s-soft" x="150" y="18" width="148" height="30" rx="15"/><rect class="s-mute" x="168" y="30" width="96" height="6" rx="3"/>
+            <rect class="s-card" x="22" y="60" width="210" height="92" rx="14"/><rect class="s-mute" x="38" y="76" width="136" height="7" rx="3.5"/><rect class="s-mute" x="38" y="92" width="98" height="7" rx="3.5"/>
+            <rect class="s-acc" x="38" y="116" width="92" height="24" rx="12"/><text class="s-ontxt" x="84" y="133" text-anchor="middle">run tests</text>
+            <rect class="s-card" x="138" y="116" width="78" height="24" rx="12"/><text class="s-txt" x="177" y="133" text-anchor="middle">upload</text>
+          </svg>
+        </div>
+        <div class="wcard-body">
+          <p class="wcard-top mono"><span>12</span><span class="pill">Automation</span></p>
+          <h3>Webex bot for test automation</h3>
+          <p class="wcard-sum">A Python Webex bot that lets teams track projects, upload test cases and run tests from chat.</p>
+          <p class="wcard-status">Cisco · 175+ test cases validated in 5 to 15 minutes</p>
+          <button type="button" class="wcard-cta mono" data-open-case="case-bot" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+      </li>
+    </ul>
+
+    <!-- case studies, opened from the cards above -->
+    <dialog class="case-dialog" id="case-platform" aria-labelledby="case-platform-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Agent platform · FastAPI</p>
+          <h3 id="case-platform-title">Multi-assistant agent platform</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">One service, several assistants. I launched the first version, then rebuilt it as a plugin platform so other teams can add assistants without touching the core.</p>
+          <ul class="case-points">
+            <li><strong>Launched the initial service</strong>, then re-architected it into a plugin-ready FastAPI platform so partner teams can onboard on their own.</li>
+            <li>Delivered four assistants: issue analytics with alerts and report export, task intelligence with multi-turn chat, a guidelines assistant that syncs documents and answers questions, and data-quality automation.</li>
+            <li>Moved long-running work to <strong>async tasks with polling and server-sent events</strong>, which removed gateway timeouts.</li>
+            <li>Hardened the LLM layer with per-request time budgets, an ungrounded fallback, server-side web grounding and token reconciliation.</li>
+            <li>Enforced per-user data permissions and split local and QA databases so tests never touch shared data.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>FastAPI</li><li>LLMs</li><li>Server-sent events</li><li>Async tasks</li><li>SQL</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">How a request moves through the platform</figcaption>
+          <ol>
+            <li><strong>Question</strong><span>from someone on the operations team</span></li>
+            <li><strong>Platform router</strong><span>picks the assistant plugin</span></li>
+            <li class="key"><strong>Assistant</strong><span>issues · tasks · guidelines · data quality</span></li>
+            <li><strong>LLM + tools</strong><span>time budgets · fallback · grounding</span></li>
+            <li><strong>Answer</strong><span>streamed, or an async task for long jobs</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-evals" aria-labelledby="case-evals-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">LLM evaluation · analytics</p>
+          <h3 id="case-evals-title">Evaluation analytics and data-gap engine</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">Evaluation runs produce a pile of wins and losses. This turns them into clusters you can read, then analyses the data gaps behind them.</p>
+          <ul class="case-points">
+            <li><strong>Built the first version end to end</strong>: ingestion of evaluation runs, win/loss clustering, persistence and isolated workspaces.</li>
+            <li>Wrote the <strong>data-gap analysis engine</strong> and exposed it three ways: over HTTP, as a server-sent-event stream, and as a tool the agent can call.</li>
+            <li>Added gap-theme charts, an evaluation analytics dashboard and LLM token telemetry.</li>
+            <li>Kept it working at scale by compacting oversized payloads under the database’s size limit and adding pagination.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>LLM evaluation</li><li>Clustering</li><li>Server-sent events</li><li>Agent tools</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">From evaluation runs to named gaps</figcaption>
+          <ol>
+            <li><strong>Evaluation runs</strong><span>ingested per workspace</span></li>
+            <li><strong>Win/loss clustering</strong><span>similar outcomes grouped</span></li>
+            <li class="key"><strong>Data-gap engine</strong><span>which data is missing?</span></li>
+            <li><strong>Three interfaces</strong><span>HTTP · event stream · agent tool</span></li>
+            <li><strong>Dashboard</strong><span>gap themes · token telemetry</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-validator" aria-labelledby="case-validator-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Grounding · evaluation</p>
+          <h3 id="case-validator-title">Answer and citation validator</h3>
+          <p class="case-where mono">PwC India · client project · 2026 · in review</p>
+          <p class="case-sum">An AI answer can read well and still be unsupported. This checks, claim by claim, whether the cited sources back it up.</p>
+          <ul class="case-points">
+            <li>Fetches live AI-generated answers together with their citations.</li>
+            <li>Decomposes each answer into <strong>atomic claims</strong>.</li>
+            <li>Verifies whether each claim is supported by the source it cites.</li>
+            <li>Renders audit dashboards so reviewers can see what is grounded and what is not.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>LLMs</li><li>Claim decomposition</li><li>Grounding checks</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">How an answer gets audited</figcaption>
+          <ol>
+            <li><strong>Answer + citations</strong><span>fetched live</span></li>
+            <li class="key"><strong>Claim decomposition</strong><span>one fact per claim</span></li>
+            <li><strong>Grounding check</strong><span>claim against cited source</span></li>
+            <li><strong>Audit dashboard</strong><span>supported · unsupported</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-metrics" aria-labelledby="case-metrics-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">LLM cost · latency</p>
+          <h3 id="case-metrics-title">Five LLM calls down to two</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">A metrics agent was spending five LLM calls on every question. I reworked the pipeline to need two.</p>
+          <ul class="case-points">
+            <li>Consolidated the first version around interactive multi-chart visualizations and an alerts dashboard.</li>
+            <li><strong>Cut LLM calls per query from 5 to 2</strong>, about 40% fewer tokens, and removed image round-trips from the pipeline.</li>
+            <li>Added multi-turn conversation history and document export.</li>
+            <li>Fixed turn-sync errors in the interface and an order-dependent test.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>LLMs</li><li>Prompt design</li><li>Visualization</li>
+          </ul>
+        </div>
+        <figure class="flow compare">
+          <figcaption class="mono">LLM calls per question</figcaption>
+          <dl>
+            <div class="cmp before"><dt>Before</dt><dd><span class="cmp-track"><span class="cmp-fill" style="--w:100%"></span></span><span class="cmp-val">5 calls</span></dd></div>
+            <div class="cmp after"><dt>After</dt><dd><span class="cmp-track"><span class="cmp-fill" style="--w:40%"></span></span><span class="cmp-val">2 calls</span></dd></div>
+          </dl>
+          <p class="cmp-note mono">about 40% fewer tokens per question</p>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-extractor" aria-labelledby="case-extractor-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Refactor · modular design</p>
+          <h3 id="case-extractor-title">AI extractor, taken apart</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">The extractor worked, but its interface and service logic lived in one 1,400-line tangle. I split it into modules that can be tested and changed on their own.</p>
+          <ul class="case-points">
+            <li>Replaced headless-browser rendering with a rendering service.</li>
+            <li><strong>Split 1,400+ lines of coupled interface and service logic</strong> into focused modules, listed alongside.</li>
+            <li>Added data expiry and redacted telemetry.</li>
+            <li>Led the wider code refactor for the agent, 15 sub-tasks in all.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>Multimodal LLMs</li><li>Modular design</li><li>Testing</li>
+          </ul>
+        </div>
+        <figure class="flow listed">
+          <figcaption class="mono">What the monolith became</figcaption>
+          <ol>
+            <li><strong>Shared LLM utilities</strong><span>multimodal calls in one place</span></li>
+            <li><strong>Record transforms</strong><span>pure functions, easy to test</span></li>
+            <li><strong>Session store</strong><span>scoped to the owner</span></li>
+            <li><strong>Page-structure parser</strong><span>reads the rendered page</span></li>
+            <li><strong>Browser driver</strong><span>with URL validation</span></li>
+            <li class="key"><strong>Extraction service</strong><span>wires the modules together</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-askdata" aria-labelledby="case-askdata-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Zero to one · NL → SQL → charts</p>
+          <h3 id="case-askdata-title">Ask-your-data agent</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">An agent that lets program managers ask questions about issue-tracker data in plain English and get SQL-backed charts back. It began as a notebook.</p>
+          <ul class="case-points">
+            <li>Built the first prototypes in notebooks, demoed them to stakeholders and <strong>won approval for a production build</strong>.</li>
+            <li>Designed the agent’s workflows around <strong>MCP-based tool integrations</strong>, giving it structured access to enterprise data and services.</li>
+            <li>Automated metadata generation and validation for 300+ database fields with no manual step, giving the agent a documented schema to work from.</li>
+            <li>Tuned intent-analysis modes (precise, crisp, deep) and query limits to keep answers fast and reliable.</li>
+            <li>Built reporting and alerting pipelines that flag improperly tagged components as they appear.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>LLMs</li><li>MCP</li><li>SQL</li><li>Notebooks</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">How a question becomes a chart</figcaption>
+          <ol>
+            <li><strong>Question</strong><span>plain English, from a PM or stakeholder</span></li>
+            <li><strong>Intent analysis</strong><span>precise · crisp · deep modes</span></li>
+            <li class="key"><strong>Schema grounding</strong><span>AI-generated, validated metadata for 300+ fields</span></li>
+            <li><strong>SQL generation</strong><span>LLM · query limits</span></li>
+            <li><strong>Chart + answer</strong><span>plus scheduled reports and email alerts</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-contracts" aria-labelledby="case-contracts-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Document AI · FastAPI</p>
+          <h3 id="case-contracts-title">Contract intelligence system</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">Contracts arrive as PDFs and scans. This system reads them, extracts what matters and makes it searchable. I led the AI and backend work through its second production release.</p>
+          <ul class="case-points">
+            <li>Built the backend in Python and FastAPI, with asynchronous REST APIs for contract ingestion, processing, search and AI analysis.</li>
+            <li>Used LLMs for clause extraction, document labeling and entity recognition, reaching <strong>90% extraction accuracy in a single iteration</strong>.</li>
+            <li>Designed document pipelines for OCR, chunking, semantic retrieval and structured LLM output, across unstructured and image-based legal documents.</li>
+            <li>Stored data and artifacts in PostgreSQL and cloud object storage, with role-based access control to isolate tenants and roles.</li>
+            <li>Automated build, test and deployment with CI/CD, and shipped amendment handling in the second release.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>FastAPI</li><li>LLMs</li><li>OCR</li><li>Semantic retrieval</li><li>PostgreSQL</li><li>CI/CD</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">How a contract gets read</figcaption>
+          <ol>
+            <li><strong>Contract or amendment</strong><span>PDF or scanned image</span></li>
+            <li><strong>OCR + chunking</strong><span>text out of scans, split into passages</span></li>
+            <li><strong>Semantic retrieval</strong><span>the passages that matter</span></li>
+            <li class="key"><strong>LLM extraction</strong><span>clauses · labels · entities</span></li>
+            <li><strong>Structured output</strong><span>stored, searchable, access-controlled</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-reliability" aria-labelledby="case-reliability-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Production engineering</p>
+          <h3 id="case-reliability-title">Reliability, sign-in and privacy</h3>
+          <p class="case-where mono">PwC India · client project · 2026</p>
+          <p class="case-sum">Eighteen changes that made an AI agent safe to depend on: who is asking, what they may see, what gets logged, and what breaks under load.</p>
+          <ul class="case-points">
+            <li>Added signed user-identity sign-in and per-user access.</li>
+            <li>Built a <strong>usage analytics dashboard</strong> with KPIs and monthly, quarterly and yearly views.</li>
+            <li>Removed user identifiers from admin views and activity logs, and made identity on feedback opt-in.</li>
+            <li>Fixed a production error caused by a collection being changed while it was read, by taking a snapshot under a lock.</li>
+            <li>Added an automatic fallback when a user’s query quota runs out, fixed LLM fallbacks, and isolated test state.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>Auth</li><li>Observability</li><li>Privacy</li><li>Testing</li>
+          </ul>
+        </div>
+        <figure class="flow listed">
+          <figcaption class="mono">What it covers</figcaption>
+          <ol>
+            <li><strong>Identity</strong><span>signed sign-in · per-user access</span></li>
+            <li><strong>Usage analytics</strong><span>KPIs by month, quarter and year</span></li>
+            <li class="key"><strong>Privacy</strong><span>no user identifiers in logs</span></li>
+            <li><strong>Production fixes</strong><span>race condition · quota fallback</span></li>
+            <li><strong>Tests</strong><span>isolated state, no order dependence</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-nlp" aria-labelledby="case-nlp-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">NLP research · transformers</p>
+          <h3 id="case-nlp-title">Rhetorical roles in documents</h3>
+          <p class="case-where mono">iHub Anubhuti – IIIT Delhi Foundation · 2023</p>
+          <p class="case-sum">Research on multilingual, culturally customized knowledge management for legal information: labeling the role each passage plays in a document to improve recommendations.</p>
+          <ul class="case-points">
+            <li>Prepared and curated a dataset of <strong>54,000 text documents</strong>.</li>
+            <li>Applied NLP techniques to generate <strong>13 rhetorical-role labels</strong>.</li>
+            <li>Developed BERT, RoBERTa and XLNet models through iterative hyperparameter tuning.</li>
+            <li>Improved the similarity recommendation system’s efficiency by 25%.</li>
+            <li>Explored knowledge graphs and ontologies for structuring and connecting legal information.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>BERT</li><li>RoBERTa</li><li>XLNet</li><li>NLP</li><li>Knowledge graphs</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">From documents to recommendations</figcaption>
+          <ol>
+            <li><strong>54,000 documents</strong><span>curated dataset</span></li>
+            <li><strong>13 rhetorical-role labels</strong><span>what each passage is doing</span></li>
+            <li class="key"><strong>Transformer models</strong><span>BERT · RoBERTa · XLNet</span></li>
+            <li><strong>Similarity recommendations</strong><span>25% more efficient</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-sql" aria-labelledby="case-sql-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">SQL performance · backend</p>
+          <h3 id="case-sql-title">Ten minutes to under thirty seconds</h3>
+          <p class="case-where mono">Cisco Systems · 2024 – 2025</p>
+          <p class="case-sum">HR reports and dashboards over millions of records took ten minutes to load. I got them under thirty seconds.</p>
+          <ul class="case-points">
+            <li>Optimized <strong>10,000+ lines of reporting SQL</strong> behind the reports and dashboards.</li>
+            <li>Fixed PDF report generation (HTML-to-PDF rendering and encoding errors) and improved downloads.</li>
+            <li>Migrated SSO authentication (SAML/OAuth), reviewed ACLs, standardized logs, and built Freemarker templates that surface API job runs.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>SQL</li><li>Query optimization</li><li>Freemarker</li><li>SSO</li>
+          </ul>
+        </div>
+        <figure class="flow compare">
+          <figcaption class="mono">Report load time</figcaption>
+          <dl>
+            <div class="cmp before"><dt>Before</dt><dd><span class="cmp-track"><span class="cmp-fill" style="--w:100%"></span></span><span class="cmp-val">10 min</span></dd></div>
+            <div class="cmp after"><dt>After</dt><dd><span class="cmp-track"><span class="cmp-fill" style="--w:5%"></span></span><span class="cmp-val">&lt;30 s</span></dd></div>
+          </dl>
+          <p class="cmp-note mono">about 95% less waiting · millions of records · 10,000+ lines of SQL tuned</p>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-bot" aria-labelledby="case-bot-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Automation · chat bot</p>
+          <h3 id="case-bot-title">Webex bot for test automation</h3>
+          <p class="case-where mono">Cisco Systems · 2024 – 2025</p>
+          <p class="case-sum">A Python Webex bot that lets teams track projects, upload test cases and run tests from chat.</p>
+          <ul class="case-points">
+            <li>Built on Adaptive Cards and REST services, integrated with the qTest test-management API.</li>
+            <li>Implemented <strong>secure user authorization</strong> and per-user storage in MySQL, in a modular Python architecture.</li>
+            <li>Handled repeated actions, dynamic module fetching per project, and test-case uploads linked to test design and requirements.</li>
+            <li>Connected to MySQL, Oracle and Teradata to run ETL SQL tests automatically: <strong>175+ test cases validated in 5 to 15 minutes</strong>, which sped up regression testing.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>Webex</li><li>Adaptive Cards</li><li>REST APIs</li><li>MySQL</li><li>Oracle</li><li>Teradata</li>
+          </ul>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">From a chat message to a test run</figcaption>
+          <ol>
+            <li><strong>Webex chat</strong><span>Adaptive Cards interface</span></li>
+            <li class="key"><strong>Python bot</strong><span>authorization · per-user state in MySQL</span></li>
+            <li><strong>Test-management API</strong><span>projects · modules · requirements</span></li>
+            <li><strong>Result</strong><span>cases uploaded · 175+ ETL tests validated · progress tracked</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+
+    <dialog class="case-dialog" id="case-store" aria-labelledby="case-store-title">
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+      <article class="case">
+        <div class="case-body">
+          <p class="case-meta mono">Jewellery e-commerce · Laravel</p>
+          <h3 id="case-store-title">Zevar and Zari</h3>
+          <p class="case-where mono">zevarandzari.com</p>
+          <p class="case-sum">An online jewellery store I built end to end, from the catalogue a shopper browses to the payment and the parcel.</p>
+          <ul class="case-points">
+            <li>Built on <strong>Bagisto</strong>, the e-commerce framework for Laravel.</li>
+            <li>Catalogue with products and categories, and content management for the storefront.</li>
+            <li>An admin panel to run the store and manage orders.</li>
+            <li>Payments through the <strong>Razorpay</strong> SDK.</li>
+            <li>Order delivery through <strong>Shiprocket</strong>.</li>
+          </ul>
+          <ul class="chips" aria-label="Tech stack">
+            <li>PHP</li><li>Laravel</li><li>Bagisto</li><li>Razorpay</li><li>Shiprocket</li>
+          </ul>
+          <a class="text-link" href="https://zevarandzari.com/" target="_blank" rel="noopener noreferrer">visit the store <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a>
+        </div>
+        <figure class="flow">
+          <figcaption class="mono">How an order moves</figcaption>
+          <ol>
+            <li><strong>Storefront</strong><span>products · categories · content</span></li>
+            <li><strong>Checkout</strong><span>cart and order</span></li>
+            <li class="key"><strong>Payment</strong><span>Razorpay SDK</span></li>
+            <li><strong>Admin panel</strong><span>order management</span></li>
+            <li><strong>Delivery</strong><span>Shiprocket</span></li>
+          </ol>
+        </figure>
+      </article>
+    </dialog>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section wrap" id="experience" aria-labelledby="career-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 id="career-title">four roles. <em>one thread.</em></h2>
+      <p class="sec-sub">Taking something that works in a notebook and making it work for the people who depend on it.</p>
+    </header>
+
+    <ol class="timeline">
+      <li class="job reveal">
+        <p class="job-when mono">Sep 2025 – now<span>Gurugram</span></p>
+        <div class="job-card">
+          <h3>PwC India</h3>
+          <p class="job-role">Python Developer, Specialist 2</p>
+          <p class="job-desc">AI agents, LLM evaluation tooling and NL2SQL research for a Google client team.</p>
+          <div class="impact">
+            <p class="impact-label mono">Impact</p>
+            <ul>
+              <li>Launched a multi-assistant agent platform and rebuilt it as a FastAPI plugin platform</li>
+              <li>Built evaluation analytics: win/loss clustering and a data-gap engine</li>
+              <li>Cut one agent’s LLM calls per query from 5 to 2, about 40% fewer tokens</li>
+              <li>Built a contract intelligence system that reached 90% extraction accuracy in a single iteration</li>
+              <li>Led NL2SQL research and designed RDF knowledge graphs for semantic search</li>
+            </ul>
+          </div>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>FastAPI</li><li>LLMs</li><li>Agents</li><li>MCP</li><li>LLM evaluation</li><li>NL2SQL</li><li>Knowledge graphs</li>
+          </ul>
+          <a class="text-link" href="#work" data-view="full">see the case studies <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="job reveal">
+        <p class="job-when mono">Aug 2024 – Aug 2025<span>Bengaluru</span></p>
+        <div class="job-card">
+          <h3>Cisco Systems</h3>
+          <p class="job-role">Software Engineer</p>
+          <p class="job-desc">Backend modernization, SQL performance and automation for internal HR and leasing platforms.</p>
+          <div class="impact">
+            <p class="impact-label mono">Impact</p>
+            <ul>
+              <li>Report and dashboard load time cut from 10 minutes to under 30 seconds on millions of records</li>
+              <li>SSO (SAML/OAuth) migration on two platforms, plus access-control reviews</li>
+              <li>Built RPA bots, automated SOX reporting (40% less effort), and OCR workflows with Tesseract and OpenCV</li>
+              <li>Python Webex bot across MySQL, Oracle and Teradata: 175+ ETL test cases validated in 5 to 15 minutes</li>
+            </ul>
+          </div>
+          <ul class="chips" aria-label="Tech stack">
+            <li>SQL</li><li>Python</li><li>RPA</li><li>OCR</li><li>SSO</li><li>REST APIs</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="job reveal">
+        <p class="job-when mono">Apr – Aug 2024<span>Remote</span></p>
+        <div class="job-card">
+          <h3>GeeksforGeeks</h3>
+          <p class="job-role">Technical Content Writer, Internship</p>
+          <p class="job-desc">Hands-on explainers on NLP, applied AI and databases for developers.</p>
+          <div class="impact">
+            <p class="impact-label mono">Published</p>
+            <ul>
+              <li>Six articles, including sentence similarity with BERT and keyword extraction with TF-IDF and RAKE</li>
+              <li>Also covered pre-built versus custom vision APIs, AI and the analyst’s role, and two SQL how-tos</li>
+            </ul>
+          </div>
+          <ul class="chips" aria-label="Topics">
+            <li>NLP</li><li>BERT</li><li>Computer vision</li><li>SQL</li><li>Technical writing</li>
+          </ul>
+          <a class="text-link no-print" href="#writing">read the articles <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="job reveal">
+        <p class="job-when mono">Jun – Oct 2023<span>NIT Kurukshetra</span></p>
+        <div class="job-card">
+          <h3>iHub Anubhuti – IIIT Delhi Foundation</h3>
+          <p class="job-role">Machine Learning Engineer, Research &amp; Development</p>
+          <p class="job-desc">NLP research on multilingual, culturally customized knowledge management for legal information.</p>
+          <div class="impact">
+            <p class="impact-label mono">Impact</p>
+            <ul>
+              <li>Curated a dataset of 54,000 text documents</li>
+              <li>13 rhetorical-role labels, and BERT, RoBERTa and XLNet models tuned</li>
+              <li>Similarity recommendations made 25% more efficient</li>
+              <li>Explored knowledge graphs and ontologies for structuring legal information</li>
+            </ul>
+          </div>
+          <ul class="chips" aria-label="Tech stack">
+            <li>Python</li><li>BERT</li><li>RoBERTa</li><li>XLNet</li><li>NLP</li><li>Knowledge graphs</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ NUMBERS: engineering metrics + charts ============ -->
+  <section class="section wrap" id="numbers" aria-labelledby="metrics-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Engineering metrics</p>
+      <h2 id="metrics-title">2026, <em>by the numbers.</em></h2>
+      <p class="sec-sub">From my annual engineering review, January to December 2026. Everything here counts my own work on client projects.</p>
+    </header>
+    <ul class="metrics">
+      <li class="metric reveal"><strong>74</strong><span class="metric-label">code changes authored</span><span class="metric-note mono">69 merged · 5 pending</span></li>
+      <li class="metric reveal"><strong>91.5%</strong><span class="metric-label">of assigned bugs closed</span><span class="metric-note mono">43 of 47</span></li>
+      <li class="metric reveal"><strong>16 / 17</strong><span class="metric-label">P0 and P1 bugs fixed</span><span class="metric-note mono">all 10 P1s · 6 of 7 P0s</span></li>
+      <li class="metric reveal"><strong>10</strong><span class="metric-label">peer code reviews approved</span><span class="metric-note mono">on teammates’ changes</span></li>
+      <li class="metric reveal"><strong>5 → 2</strong><span class="metric-label">LLM calls per query</span><span class="metric-note mono">about 40% fewer tokens</span></li>
+      <li class="metric reveal"><strong>3</strong><span class="metric-label">platforms delivered</span><span class="metric-note mono">2 AI-agent platforms · 1 contract system</span></li>
+    </ul>
+
+    <div class="charts" data-view="full">
+      <figure class="chart reveal">
+        <figcaption><strong>Code changes per month</strong><span class="mono">2026 · 74 in total</span></figcaption>
+        <ol class="vbars" style="--max:31">
+          <li><span class="vval">1</span><span class="vbar" style="--v:1"></span><span class="vlbl mono">Mar</span></li>
+          <li><span class="vval">7</span><span class="vbar" style="--v:7"></span><span class="vlbl mono">Aug</span></li>
+          <li><span class="vval">6</span><span class="vbar" style="--v:6"></span><span class="vlbl mono">Sep</span></li>
+          <li><span class="vval">14</span><span class="vbar" style="--v:14"></span><span class="vlbl mono">Oct</span></li>
+          <li><span class="vval">15</span><span class="vbar" style="--v:15"></span><span class="vlbl mono">Nov</span></li>
+          <li><span class="vval">31</span><span class="vbar pending" style="--v:5"></span><span class="vbar" style="--v:26"></span><span class="vlbl mono">Dec</span></li>
+        </ol>
+        <p class="chart-note mono"><span class="key-swatch fixed"></span>merged <span class="key-swatch pend"></span>pending. The first half of the year went into prototypes, research and a separate cloud project, so most changes land from August.</p>
+      </figure>
+
+      <figure class="chart reveal">
+        <figcaption><strong>Where the changes went</strong><span class="mono">74 changes by area</span></figcaption>
+        <ol class="hbars" style="--max:23">
+          <li><span class="hlbl">Agent platform, four assistants</span><span class="htrack"><span class="hfill" style="--v:23"></span></span><span class="hval mono">23</span></li>
+          <li><span class="hlbl">Agent sign-in, privacy &amp; reliability</span><span class="htrack"><span class="hfill" style="--v:18"></span></span><span class="hval mono">18</span></li>
+          <li><span class="hlbl">Evaluation analytics &amp; data gaps</span><span class="htrack"><span class="hfill" style="--v:15"></span></span><span class="hval mono">15</span></li>
+          <li><span class="hlbl">AI extractor</span><span class="htrack"><span class="hfill" style="--v:10"></span></span><span class="hval mono">10</span></li>
+          <li><span class="hlbl">Metrics agent</span><span class="htrack"><span class="hfill" style="--v:5"></span></span><span class="hval mono">5</span></li>
+          <li><span class="hlbl">Contract system &amp; prototypes</span><span class="htrack"><span class="hfill" style="--v:3"></span></span><span class="hval mono">3</span></li>
+        </ol>
+      </figure>
+
+      <figure class="chart reveal">
+        <figcaption><strong>Assigned bugs by priority</strong><span class="mono">47 bugs · 43 closed</span></figcaption>
+        <ol class="sbars" style="--max:29">
+          <li><span class="slbl mono">P0</span><span class="strack" style="--t:7"><span class="seg fixed" style="--n:6">6</span><span class="seg open" style="--n:1">1</span></span></li>
+          <li><span class="slbl mono">P1</span><span class="strack" style="--t:10"><span class="seg fixed" style="--n:10">10</span></span></li>
+          <li><span class="slbl mono">P2</span><span class="strack" style="--t:29"><span class="seg fixed" style="--n:22">22</span><span class="seg other" style="--n:4">4</span><span class="seg open" style="--n:3">3</span></span></li>
+          <li><span class="slbl mono">P4</span><span class="strack" style="--t:1"><span class="seg other" style="--n:1">1</span></span></li>
+        </ol>
+        <p class="chart-note mono"><span class="key-swatch fixed"></span>38 fixed <span class="key-swatch other"></span>5 closed as duplicate, inactive or infeasible <span class="key-swatch open"></span>4 open</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS: public work (full site) ============ -->
+  <section class="section wrap" id="projects" data-view="full" aria-labelledby="projects-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Projects</p>
+      <h2 id="projects-title">hackathons, side projects <em>and open source.</em></h2>
+      <p class="sec-sub">Recent client work is private. These are competition entries, public repositories and open-source contributions.</p>
+    </header>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="count">23</span></button>
+      <button type="button" class="filter" data-filter="comp" aria-pressed="false">Competitions <span class="count">6</span></button>
+      <button type="button" class="filter" data-filter="ml" aria-pressed="false">ML &amp; NLP <span class="count">4</span></button>
+      <button type="button" class="filter" data-filter="data" aria-pressed="false">Data &amp; BI <span class="count">7</span></button>
+      <button type="button" class="filter" data-filter="web" aria-pressed="false">Web apps <span class="count">10</span></button>
+      <button type="button" class="filter" data-filter="oss" aria-pressed="false">Open source <span class="count">2</span></button>
+    </div>
+
+    <ul class="projects" id="projectList">
+      <li class="project reveal" data-cat="comp ml">
+        <p class="project-tag mono">Time series · ARIMA</p>
+        <h3>Call-volume forecasting</h3>
+        <p>Round two of the Wells Fargo hackathon at IIT Madras: forecast call volumes for a credit-card call centre, using ARIMA with exogenous variables on commercial, retail and student card data.</p>
+        <p class="project-result">Runner-up of 896 teams · 2023</p>
+      </li>
+      <li class="project reveal" data-cat="comp data">
+        <p class="project-tag mono">SQL · PHP</p>
+        <h3>Fraud alerts for bank transactions</h3>
+        <p>Round one of the Wells Fargo hackathon at IIT Madras: a data model and rules that flag repeat payments to one payee, international transfers, one device used across accounts and unusually large transfers, then alert the customer and the bank.</p>
+        <p class="project-result">Shortlisted for the final from 896 teams</p>
+      </li>
+      <li class="project reveal" data-cat="comp web">
+        <p class="project-tag mono">PHP · Bootstrap</p>
+        <h3>Police complaint and feedback system</h3>
+        <p>Citizens file complaints online, track them in real time and leave feedback. Four admin roles assign cases and moderate what is public, with email and SMS notifications and an AI chatbot. Built with a team.</p>
+        <p class="project-result">Top 17 of 1,700 teams · Rajasthan Police Hackathon 1.0 · 2024</p>
+      </li>
+      <li class="project reveal" data-cat="comp ml">
+        <p class="project-tag mono">Computer vision · OpenCV</p>
+        <h3>Real-time object distance detection</h3>
+        <p>Distance estimation for surveillance cameras with OpenCV and Haar cascades, chosen over CNN and YOLO for minimal calibration and low compute. Over 98% accuracy, even at a 90-degree angle. Runs on a computer, a phone, an IoT board or the web.</p>
+        <p class="project-result">3rd place, Anveshan Central Zone (AIU) · went on to the national zone</p>
+      </li>
+      <li class="project reveal" data-cat="comp web">
+        <p class="project-tag mono">Security · access control</p>
+        <h3>Access-control portal</h3>
+        <p>Users request access to an application, and admins grant or revoke it at run time. Email verification, password hashing, two-step and IP-address authentication, and session time-outs. Built with a team in 36 hours.</p>
+        <p class="project-result">Finalist, SERB-INAE Hackathon 2022 · Jadavpur University</p>
+      </li>
+      <li class="project reveal" data-cat="comp web">
+        <p class="project-tag mono">Civic tech · web app</p>
+        <h3>Smart waste collection system</h3>
+        <p>Citizens book pickups for segregated waste and raise complaints, and the municipal side manages vehicles, drivers, time slots and routes. Built with a team in 72 hours.</p>
+        <p class="project-result">Finalist, Innerve Hacks 2022 · IGDTUW, Delhi</p>
+      </li>
+
+      <li class="project reveal" data-cat="ml">
+        <p class="project-tag mono">Jupyter · Python</p>
+        <h3><a href="https://github.com/ritwikdalmia/letsgrowmore-data-science" target="_blank" rel="noopener noreferrer">Data-science internship notebooks<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Decision-tree car evaluation, exploratory analysis of a terrorism dataset, image-to-pencil-sketch and iris classification.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="ml">
+        <p class="project-tag mono">Jupyter · Python</p>
+        <h3><a href="https://github.com/ritwikdalmia/iris-flower-classification-python" target="_blank" rel="noopener noreferrer">Iris flower classification<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Exploratory analysis and classification of the iris dataset in a notebook.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+
+      <li class="project reveal" data-cat="data">
+        <p class="project-tag mono">Power BI · DAX</p>
+        <h3><a href="https://github.com/ritwikdalmia/Amazon-Global-Sales-Power-BI" target="_blank" rel="noopener noreferrer">Amazon global sales dashboard<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Sales and profit by year, category, segment and market, with returns, shipping costs, customer profitability and a closer look at India.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="data">
+        <p class="project-tag mono">Power BI · DAX · Python</p>
+        <h3><a href="https://github.com/ritwikdalmia/International-cricket-analytics" target="_blank" rel="noopener noreferrer">International cricket analytics<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Compares five batters (Kohli, Smith, Williamson, Root and de Kock) across Test, ODI, T20 and IPL: runs and averages by year, milestones, and runs by opponent, batting position and ground.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="data">
+        <p class="project-tag mono">Power BI · DAX</p>
+        <h3><a href="https://github.com/ritwikdalmia/pwc-calls-trend-analysis" target="_blank" rel="noopener noreferrer">Call-centre trend analysis<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>From PwC Switzerland’s one-month virtual internship on Forage: call-centre data cleaned, DAX measures added, and a trends dashboard built.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="data">
+        <p class="project-tag mono">Power BI</p>
+        <h3><a href="https://github.com/ritwikdalmia/PWC-task-2-churn-Analysis" target="_blank" rel="noopener noreferrer">Customer churn analysis<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>From the same Forage virtual internship with PwC Switzerland: a report analysing customer churn.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="data">
+        <p class="project-tag mono">Power BI</p>
+        <h3>Diversity and inclusion analysis</h3>
+        <p>Also from the Forage virtual internship with PwC Switzerland: HR data on gender balance by seniority, turnover by department and performance ratings, with recommendations on hiring and development.</p>
+        <p class="project-note mono">Power BI report · 2024</p>
+      </li>
+      <li class="project reveal" data-cat="data">
+        <p class="project-tag mono">SQL</p>
+        <h3><a href="https://github.com/ritwikdalmia/SQL-HACKERRANK-PROBLEMS" target="_blank" rel="noopener noreferrer">HackerRank SQL solutions<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Worked solutions covering basic queries, joins and aggregation.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">PHP · Bootstrap</p>
+        <h3>Student portal for Sri Sri University</h3>
+        <p>An ERP-style portal for departments, faculty, students and staff: secure login, a role-based admin panel, and document upload, download and search.</p>
+        <p class="project-note mono">Team project · 2022</p>
+      </li>
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">React · Tailwind CSS</p>
+        <h3>Weather forecast app</h3>
+        <p>Forecasts from the OpenWeather API in Celsius or Fahrenheit, with one-click detection of your current location.</p>
+        <p class="project-note mono">Personal project · 2022</p>
+      </li>
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">HTML · CSS · JavaScript · PHP</p>
+        <h3><a href="https://github.com/ritwikdalmia/website_smilewellnessfoundation" target="_blank" rel="noopener noreferrer">Smile Wellness Foundation website<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>The website I built for the Smile Wellness Foundation.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">PHP</p>
+        <h3><a href="https://github.com/ritwikdalmia/Login-system-with-php-and-email-verification" target="_blank" rel="noopener noreferrer">Login system with email verification<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Account sign-up, email activation, login and password reset.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">PHP</p>
+        <h3><a href="https://github.com/ritwikdalmia/student-management-system-for-result-maintainance-with-admin-panel-signup-and-login" target="_blank" rel="noopener noreferrer">Student management system<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>Student result records with sign-up, login and an admin panel to list, update and delete.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">PHP</p>
+        <h3><a href="https://github.com/ritwikdalmia/internshala-blood-management-project" target="_blank" rel="noopener noreferrer">Blood management system<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>An Internshala project with an admin area for blood types and requests (pending, ongoing, rejected).</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="web">
+        <p class="project-tag mono">Python · MySQL</p>
+        <h3><a href="https://github.com/ritwikdalmia/library-management-with-python-and-mysql-connector" target="_blank" rel="noopener noreferrer">Library management<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>A menu-driven app for books, members and issuing. My class 12 project from 2020.</p>
+        <p class="project-foot mono">GitHub <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+
+      <li class="project reveal" data-cat="oss">
+        <p class="project-tag mono">Open source · 9 merged pull requests</p>
+        <h3><a href="https://github.com/crescentpartha/CheatSheets-for-Developers/pulls?q=is%3Apr+author%3Aritwikdalmia+is%3Amerged" target="_blank" rel="noopener noreferrer">CheatSheets for Developers<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>SQL, NumPy, pandas, HTML, PHP, MongoDB and Node.js cheat sheets, contributed in October 2022.</p>
+        <p class="project-foot mono">Pull requests <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+      <li class="project reveal" data-cat="oss">
+        <p class="project-tag mono">Open source · 4 merged pull requests</p>
+        <h3><a href="https://github.com/irshadmd/Awesome-CSS-Projects/pulls?q=is%3Apr+author%3Aritwikdalmia+is%3Amerged" target="_blank" rel="noopener noreferrer">Awesome CSS Projects<span class="sr"> (opens in a new tab)</span></a></h3>
+        <p>A to-do list, countdown timer, profile hover card and automatic pop-up, contributed in October 2022.</p>
+        <p class="project-foot mono">Pull requests <svg class="i"><use href="#i-up-right"/></svg></p>
+      </li>
+    </ul>
+
+    <a class="text-link" href="https://github.com/ritwikdalmia" target="_blank" rel="noopener noreferrer">all repositories on GitHub <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section wrap" id="skills" aria-labelledby="toolbox-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Skills</p>
+      <h2 id="toolbox-title">tools I <em>reach for.</em></h2>
+    </header>
+    <div class="tools">
+      <div class="tool-group reveal">
+        <h3>AI and agents</h3>
+        <ul class="chips"><li>LLMs</li><li>Agentic AI</li><li>MCP</li><li>RAG</li><li>NL2SQL</li><li>Prompt engineering</li><li>LLM evaluation</li><li>Grounding checks</li><li>LangChain</li><li>Hugging Face</li></ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3>Backend</h3>
+        <ul class="chips"><li>Python</li><li>FastAPI</li><li>Flask</li><li>REST APIs</li><li>Microservices</li><li>Async programming</li><li>Server-sent events</li></ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3>Machine learning</h3>
+        <ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>BERT · RoBERTa · XLNet</li><li>NLP</li><li>Model evaluation</li><li>OpenCV</li></ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3>Data</h3>
+        <ul class="chips"><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>Oracle PL/SQL</li><li>Knowledge graphs</li><li>ETL pipelines</li><li>pandas</li><li>Power BI</li></ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3>Cloud, DevOps and web</h3>
+        <ul class="chips"><li>Google Cloud</li><li>Docker</li><li>CI/CD</li><li>Jenkins</li><li>Git</li><li>Laravel</li><li>PHP</li><li>Postman</li><li>JIRA</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section class="section wrap" id="education" aria-labelledby="cred-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Education and recognition</p>
+      <h2 id="cred-title">education <em>and recognition.</em></h2>
+    </header>
+    <div class="creds">
+      <div class="cred reveal">
+        <h3>Education</h3>
+        <ul>
+          <li><strong>MCA, Artificial Intelligence</strong><span>Amity University, Noida · Jan 2024 – Dec 2025 · 83.10%</span></li>
+          <li><strong>B.Sc., Data Science</strong><span>Sri Sri University, Odisha · Jul 2020 – May 2023 · 89.10%</span></li>
+        </ul>
+      </div>
+      <div class="cred cred-wide reveal">
+        <h3>Recognition</h3>
+        <ul>
+          <li><strong>Runner-up of 896 teams</strong><span>Wells Fargo hackathon, IIT Madras · call-volume forecasting · 2023</span></li>
+          <li><strong>Top 17 of 1,700 teams</strong><span>Rajasthan Police Hackathon 1.0 · 2024</span></li>
+          <li><strong>3rd place, Anveshan Central Zone</strong><span>AIU · object distance detection · went on to the national zone</span></li>
+          <li><strong>Finalist, SERB-INAE Hackathon 2022</strong><span>Jadavpur University</span></li>
+          <li><strong>Finalist, Innerve Hacks 2022</strong><span>IGDTUW, Delhi</span></li>
+          <li><strong>Research accepted at IHIC 2022</strong></li>
+        </ul>
+      </div>
+      <div class="cred cred-full reveal">
+        <h3>Certifications</h3>
+        <ul>
+          <li><strong><a href="https://www.credly.com/badges/a10dcdca-e358-4d79-a5b4-c535083d8b8b" target="_blank" rel="noopener noreferrer">Claude Certified Developer – Professional<span class="sr"> (opens in a new tab)</span></a></strong><span>Anthropic · 2026</span></li>
+          <li><strong><a href="https://www.credly.com/badges/5cc458ae-2239-4ad6-be33-6cf89030e9a1" target="_blank" rel="noopener noreferrer">Claude Certified Architect – Foundations<span class="sr"> (opens in a new tab)</span></a></strong><span>Anthropic · 2026</span></li>
+          <li><strong><a href="https://www.credly.com/badges/c600f075-60ea-4240-b151-5f44bb167dc8" target="_blank" rel="noopener noreferrer">Claude Certified Developer – Foundations<span class="sr"> (opens in a new tab)</span></a></strong><span>Anthropic · 2026</span></li>
+          <li><strong><a href="https://www.credly.com/badges/ce909a9d-9fc7-4d63-9a10-6ac173f50d54" target="_blank" rel="noopener noreferrer">Claude Certified Associate – Foundations<span class="sr"> (opens in a new tab)</span></a></strong><span>Anthropic · 2026</span></li>
+          <li><strong><a href="https://www.credly.com/badges/d88416bf-bbbb-4229-8201-54294b8e6806" target="_blank" rel="noopener noreferrer">Data Science Black Belt<span class="sr"> (opens in a new tab)</span></a></strong><span>Cisco · 2025</span></li>
+          <li><strong>Gen AI Green Belt</strong><span>Cisco · 2025</span></li>
+          <li><strong>Deep Learning</strong><span>DeepLearning.AI · 2025</span></li>
+          <li><strong>Artificial Intelligence with Deep Learning</strong><span>IIT Madras · 2019</span></li>
+          <li><strong>Databases for Developers: Next Level</strong><span>Oracle · 2018</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WRITING ============ -->
+  <section class="section wrap" id="writing" aria-labelledby="writing-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Writing<span class="print-only"> · GeeksforGeeks, 2024</span></p>
+      <h2 id="writing-title">explainers <em>I’ve published.</em></h2>
+      <p class="sec-sub">Six explainers on NLP, applied AI and SQL, written as a Technical Content Writer intern at GeeksforGeeks in 2024.</p>
+    </header>
+    <ol class="posts">
+      <li class="post reveal">
+        <p class="post-meta mono">May 2024 · NLP</p>
+        <div class="post-main"><h3><a href="https://www.geeksforgeeks.org/nlp/keyword-extraction-methods-in-nlp/" target="_blank" rel="noopener noreferrer">Keyword Extraction Methods in NLP<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="post-desc">Pulling key information out of text with TF-IDF, RAKE and other techniques.</p></div>
+        <p class="post-where mono">GeeksforGeeks</p>
+      </li>
+      <li class="post reveal">
+        <p class="post-meta mono">Apr 2024 · NLP</p>
+        <div class="post-main"><h3><a href="https://www.geeksforgeeks.org/nlp/sentence-similarity-using-bert-transformer/" target="_blank" rel="noopener noreferrer">Sentence Similarity using BERT Transformer<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="post-desc">Measuring how close two sentences are in meaning with BERT-based models and contextual embeddings.</p></div>
+        <p class="post-where mono">GeeksforGeeks</p>
+      </li>
+      <li class="post reveal">
+        <p class="post-meta mono">Apr 2024 · Computer vision</p>
+        <div class="post-main"><h3><a href="https://www.geeksforgeeks.org/computer-vision/difference-between-computer-vision-api-and-custom-vision-api/" target="_blank" rel="noopener noreferrer">Difference between Computer Vision API and Custom Vision API<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="post-desc">Pre-built versus custom computer-vision models, and when to fine-tune for a specific domain.</p></div>
+        <p class="post-where mono">GeeksforGeeks</p>
+      </li>
+      <li class="post reveal">
+        <p class="post-meta mono">Apr 2024 · AI &amp; careers</p>
+        <div class="post-main"><h3><a href="https://www.geeksforgeeks.org/artificial-intelligence/ai-vs-data-analysts-future-of-data-analyst-with-ai/" target="_blank" rel="noopener noreferrer">AI vs Data Analysts: Future of Data Analyst with AI<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="post-desc">How automation and predictive modeling are changing the analyst’s role, and where AI supports human decisions.</p></div>
+        <p class="post-where mono">GeeksforGeeks</p>
+      </li>
+      <li class="post reveal">
+        <p class="post-meta mono">Apr 2024 · MySQL</p>
+        <div class="post-main"><h3><a href="https://www.geeksforgeeks.org/mysql/how-to-connect-to-mysql-server/" target="_blank" rel="noopener noreferrer">How to Connect to MySQL Server<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="post-desc">Connecting securely to a MySQL database and running queries, inserts and updates.</p></div>
+        <p class="post-where mono">GeeksforGeeks</p>
+      </li>
+      <li class="post reveal">
+        <p class="post-meta mono">Apr 2024 · SQL</p>
+        <div class="post-main"><h3><a href="https://www.geeksforgeeks.org/sql/sql-cloning-or-copying-a-table/" target="_blank" rel="noopener noreferrer">SQL Cloning or Copying a Table<span class="sr"> (opens in a new tab)</span></a></h3>
+          <p class="post-desc">Duplicating tables while keeping the schema intact.</p></div>
+        <p class="post-where mono">GeeksforGeeks</p>
+      </li>
+    </ol>
+    <div class="link-row no-print">
+      <a class="text-link" href="https://www.geeksforgeeks.org/profile/dalmiaritwik" target="_blank" rel="noopener noreferrer">my GeeksforGeeks profile <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a>
+    </div>
+
+    <!-- earlier posts: titles only, with one link to the Medium profile -->
+    <div class="posts-more" data-view="full">
+      <p class="posts-label mono reveal">Earlier, on Medium · 2021 to 2022</p>
+      <ol class="posts">
+        <li class="post reveal">
+          <p class="post-meta mono">Jun 2022 · ML</p>
+          <div class="post-main"><h3>Start Your First Machine Learning Project with the Iris flower classification challenge</h3></div>
+          <p class="post-where mono">Medium</p>
+        </li>
+        <li class="post reveal">
+          <p class="post-meta mono">Sep 2021 · Networking</p>
+          <div class="post-main"><h3>ISO OSI Model of Networking, Part 2</h3></div>
+          <p class="post-where mono">Medium</p>
+        </li>
+        <li class="post reveal">
+          <p class="post-meta mono">Sep 2021 · Networking</p>
+          <div class="post-main"><h3>What Is Network Protocols?</h3></div>
+          <p class="post-where mono">Medium</p>
+        </li>
+        <li class="post reveal">
+          <p class="post-meta mono">Aug 2021 · Networking</p>
+          <div class="post-main"><h3>Different Types of Computer Networks</h3></div>
+          <p class="post-where mono">Medium</p>
+        </li>
+        <li class="post reveal">
+          <p class="post-meta mono">Aug 2021 · Networking</p>
+          <div class="post-main"><h3>Network Topologies</h3></div>
+          <p class="post-where mono">Medium</p>
+        </li>
+      </ol>
+      <div class="link-row">
+        <a class="text-link" href="https://medium.com/@dalmiaritwik" target="_blank" rel="noopener noreferrer">read them on Medium <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">building with agents? <em>say hello.</em></h2>
+      <p class="sec-sub">Tell me what you’re building, or which answers you can’t yet trust.</p>
+    </header>
+    <div class="contact-row reveal">
+      <a class="contact-email" id="emailLink" href="mailto:dalmiaritwik@gmail.com">dalmiaritwik@gmail.com</a>
+      <button type="button" class="mono-btn no-print" id="copyEmail" data-email="dalmiaritwik@gmail.com"><span id="copyLabel">copy email</span></button>
+    </div>
+    <ul class="contact-links reveal">
+      <li><a class="btn" href="https://www.linkedin.com/in/dalmiaritwik" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a class="btn" href="https://github.com/ritwikdalmia" target="_blank" rel="noopener noreferrer">GitHub <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a class="btn" href="https://www.geeksforgeeks.org/profile/dalmiaritwik" target="_blank" rel="noopener noreferrer">GeeksforGeeks <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a class="btn" href="https://medium.com/@dalmiaritwik" target="_blank" rel="noopener noreferrer">Medium <svg class="i"><use href="#i-up-right"/></svg><span class="sr"> (opens in a new tab)</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p class="mono">© <span id="year">2026</span> Ritwik Dalmia · plain HTML, CSS &amp; JavaScript</p>
+    <a class="mono" href="#top">back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<p class="sr" id="liveStatus" role="status" aria-live="polite"></p>
+<script src="assets/js/main.js?v=7" defer></script>
+</body>
+</html>
