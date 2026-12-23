@@ -159,6 +159,8 @@ svg { max-width: 100%; }
   outline-offset: 3px;
   border-radius: 4px;
 }
+/* Headings and <main> take focus when an in-page link lands on them. They are not controls, so no ring. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 
 em {
   font-family: var(--font-serif);

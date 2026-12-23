@@ -48,6 +48,43 @@
     });
   }
 
+  /* ---------- in-page links: go to the section without putting #section in the address ---------- */
+  function clearHash() {
+    if (!window.location.hash) return;
+    try {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      window.history.replaceState(null, '', url);
+    } catch (e) { /* file:// pages cannot rewrite the URL */ }
+  }
+  function focusQuietly(el) {
+    if (!el) return;
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', (e) => {
+    // Leave modified clicks alone, so "open in a new tab" keeps working.
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    const target = id === 'top' ? document.body : document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (id === 'top') {
+      window.scrollTo({ top: 0 }); // smooth or instant, as the stylesheet's scroll-behavior says
+      const logo = $('.logo');
+      if (logo && link !== logo) logo.focus({ preventScroll: true });
+    } else {
+      target.scrollIntoView(); // lands below the sticky header because of scroll-padding-top
+      // Keyboard and screen-reader users carry on from where they landed, as with a plain anchor.
+      focusQuietly(target.matches('main') ? target : ($('h1, h2', target) || target));
+    }
+    clearHash();
+  });
+  // An address opened with #section still lands on that section; the # is then taken out of the address bar.
+  window.addEventListener('load', () => window.setTimeout(clearHash, 0));
+
   /* ---------- full site vs recruiter view ---------- */
   const switchButtons = $$('.view-switch [data-set-view]');
   function syncViewButtons() {
