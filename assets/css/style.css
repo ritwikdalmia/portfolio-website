@@ -810,6 +810,28 @@ main { counter-reset: sec; }
 .impact li { position: relative; padding-left: 16px; }
 .impact li::before { content: ""; position: absolute; left: 0; top: .66em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 
+/* the systems behind a role: each name is a button that opens its case study.
+   Screen only (no-print), so the printed résumé keeps to two pages. */
+.solutions { margin-top: 18px; }
+.sol-hint { color: var(--muted); letter-spacing: .06em; text-transform: none; }
+.solutions ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 28px; margin-top: 8px; }
+.solutions li > span { display: block; font-size: .95rem; line-height: 1.5; }
+.sol-open {
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+/* the arrow stays inline, glued to the last word by a no-break space, so it never wraps on its own */
+.sol-arrow { position: relative; left: 0; color: var(--accent); transition: left .2s ease; }
+.sol-open:hover { color: var(--accent); }
+.sol-open:hover .sol-arrow { left: 3px; }
+
 /* ---------- engineering metrics ---------- */
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .metric {

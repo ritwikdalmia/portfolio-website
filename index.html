@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>
     /* Light is the default. Apply a saved theme, accent and ?view=recruiter before first paint. */
     (function () {
@@ -26,7 +26,7 @@
       if (/[?&]view=recruiter(&|$)/.test(location.search)) d.setAttribute('data-mode', 'recruiter');
     })();
   </script>
-  <noscript><style>.case-dialog { position: static; display: block; width: auto; max-height: none; margin: 18px 0 0; } .dialog-close { display: none; }</style></noscript>
+  <noscript><style>.case-dialog { position: static; display: block; width: auto; max-height: none; margin: 18px 0 0; } .dialog-close, .wcard-cta, .sol-hint, .sol-arrow { display: none; } .sol-open { cursor: text; }</style></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -423,8 +423,10 @@ LIMIT 4;</code></pre>
         </div>
       </li>
     </ul>
+  </section>
 
-    <!-- case studies, opened from the cards above -->
+  <!-- ============ CASE STUDIES: dialogs opened from the work cards and from the PwC entry, in either view ============ -->
+  <div class="wrap">
     <dialog class="case-dialog" id="case-platform" aria-labelledby="case-platform-title">
       <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
       <article class="case">
@@ -796,7 +798,7 @@ LIMIT 4;</code></pre>
         </figure>
       </article>
     </dialog>
-  </section>
+  </div>
 
   <!-- ============ EXPERIENCE ============ -->
   <section class="section wrap" id="experience" aria-labelledby="career-title">
@@ -821,6 +823,43 @@ LIMIT 4;</code></pre>
               <li>Cut one agent’s LLM calls per query from 5 to 2, about 40% fewer tokens</li>
               <li>Built a contract intelligence system that reached 90% extraction accuracy in a single iteration</li>
               <li>Led NL2SQL research and designed RDF knowledge graphs for semantic search</li>
+            </ul>
+          </div>
+          <div class="solutions no-print">
+            <p class="impact-label mono">AI solutions<span class="sol-hint"> · select one to see how it works</span></p>
+            <ul>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-platform" aria-haspopup="dialog">Multi-assistant agent platform<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Four assistants on one service: issue analytics, task intelligence, guidelines and data-quality automation. In production.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-evals" aria-haspopup="dialog">Evaluation analytics and data-gap engine<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Groups evaluation runs into win and loss clusters, then analyses the data gaps behind them. In production.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-validator" aria-haspopup="dialog">Answer and citation validator<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Splits an AI answer into atomic claims and checks each one against the source it cites. Built, in review.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-metrics" aria-haspopup="dialog">Metrics agent<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Multi-chart answers, alerts and document export on two LLM calls per question, not five. In production.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-extractor" aria-haspopup="dialog">AI extractor<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>A 1,400-line monolith split into focused, testable modules, with a rendering service in place of the headless browser. Shipped.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-askdata" aria-haspopup="dialog">Ask-your-data agent<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Plain-English questions in, SQL-backed charts out, grounded in validated metadata for 300+ fields. Prototype, then production.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-contracts" aria-haspopup="dialog">Contract intelligence system<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>OCR, chunking, semantic retrieval and structured LLM output for contracts and scans. In its second production release.</span>
+              </li>
+              <li>
+                <button type="button" class="sol-open" data-open-case="case-reliability" aria-haspopup="dialog">Reliability, sign-in and privacy<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Signed sign-in with per-user access, a usage analytics dashboard and no user identifiers in logs. 18 changes shipped.</span>
+              </li>
             </ul>
           </div>
           <ul class="chips" aria-label="Tech stack">
@@ -1299,6 +1338,6 @@ LIMIT 4;</code></pre>
 </footer>
 
 <p class="sr" id="liveStatus" role="status" aria-live="polite"></p>
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>

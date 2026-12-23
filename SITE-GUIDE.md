@@ -18,7 +18,8 @@ A static portfolio site in plain HTML, CSS and JavaScript. There is no build ste
 
 - **Full site** is the default. It adds the work cards, the charts and the project gallery.
 - **Recruiter view** shows a summary, experience, engineering metrics, skills, education and writing. Link to it directly by adding `?view=recruiter` to the URL.
-- **Printing** the page (Ctrl/⌘+P) always produces the résumé layout, whichever view is on screen. There is no print button on the site.
+- **Both views** list the AI solutions inside the PwC entry. Each name there opens the same case study as its work card, so the case studies can be read from the recruiter view too.
+- **Printing** the page (Ctrl/⌘+P) always produces the résumé layout, whichever view is on screen. There is no print button on the site. The AI solutions list is left off the printed page so that it stays at two pages.
 
 The site opens in the light theme. A visitor who switches to dark keeps that choice on their next visit.
 
@@ -29,7 +30,8 @@ Each section of `index.html` is marked with a comment such as `<!-- ===== EXPERI
 After changing the CSS or the JavaScript, raise the number after `?v=` on the `style.css` and `main.js` links near the top and bottom of `index.html`. Returning visitors then load the new files instead of a cached copy.
 
 - **A work card**: copy one `<li class="wcard reveal">` block in the WORK section. The picture at the top is an inline SVG drawn with a few shared classes (`s-card`, `s-acc`, `s-mute`, `s-txt`), so it follows the theme and accent colours.
-- **Its case study**: each card's "how it works" button names a `<dialog>` further down the same section through `data-open-case`. Copy a dialog, give it a new `id`, and point the button at it.
+- **Its case study**: each card's "how it works" button names a `<dialog>` through `data-open-case`. The dialogs sit together in the CASE STUDIES block right after the WORK section. Copy a dialog, give it a new `id`, and point the button at it.
+- **An AI solution in the PwC entry**: copy one `<li>` in the `solutions` list of the EXPERIENCE section. The name is a button whose `data-open-case` names the case-study dialog to open; the line under it is a one-sentence description. Keep that sentence to about 120 characters so it stays at two lines on a laptop.
 - **A real project image instead of a drawing**: put the file in `assets/img/`, then replace the `<svg class="art-svg">…</svg>` inside that card's `wcard-art` with `<img class="art-svg" src="assets/img/your-file.jpg" alt="">`. The Zevar and Zari card uses a drawing of three jewellery products.
 - **A chart**: the three charts in the IMPACT section are plain lists. Each bar reads its value from `style="--v:14"` and the list's `--max`, so changing a number changes the bar.
 - **Engineering metrics**: each number is one `<li class="metric reveal">`.

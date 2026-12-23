@@ -289,7 +289,7 @@
     });
   }
 
-  /* ---------- case studies: cards open a dialog ---------- */
+  /* ---------- case studies: the work cards and the solution names in the PwC entry open a dialog ---------- */
   let caseTrigger = null;
   $$('[data-open-case]').forEach((button) => {
     button.addEventListener('click', () => {
