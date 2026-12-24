@@ -1222,10 +1222,10 @@ main { counter-reset: sec; }
   gap: 24px;
   pointer-events: none;
 }
-.bot[hidden], .bot-panel[hidden] { display: none; }
+.bot[hidden], .bot-panel[hidden], .bot-head-acts [hidden] { display: none; }
 .bot > * { pointer-events: auto; }
 
-/* the launcher is the robot's head; the face, ears and antenna are drawn on top of it */
+/* the launcher is the robot's head; the face, ears, antenna and waving paw are drawn on top of it */
 .bot-launch {
   position: relative;
   flex: none;
@@ -1247,31 +1247,54 @@ main { counter-reset: sec; }
 .bot-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .bot-stalk { fill: none; stroke: var(--g2); stroke-width: 2.6; stroke-linecap: round; }
 .bot-tip { fill: var(--g3); transform-box: fill-box; transform-origin: 50% 50%; }
-.bot-ear { fill: var(--g2); }
+.bot-ear, .bot-paw { fill: var(--g2); }
+.bot-paw { fill: var(--g1); }
 .bot-visor { fill: #10141b; }
-.bot-eye { fill: #fff; transform-box: fill-box; transform-origin: 50% 50%; animation: bot-blink 5.4s infinite; }
-.bot-cheek { fill: #ff9db8; opacity: .55; }
+.bot-eye { fill: #fff; transform-box: fill-box; transform-origin: 50% 50%; animation: bot-blink 5.4s infinite; transition: transform .2s ease; }
+.bot-cheek { fill: #ff9db8; opacity: .55; transition: opacity .25s ease; }
 .bot-smile, .bot-glint { fill: none; stroke: #fff; stroke-linecap: round; }
-.bot-smile { stroke-width: 1.9; transform-box: fill-box; transform-origin: 50% 0; transition: transform .2s ease; }
+.bot-smile { stroke-width: 1.9; transform-box: fill-box; transform-origin: 50% 0; transition: transform .22s ease; }
 .bot-glint { stroke-width: 2; opacity: .2; }
 .bot-antenna { transform-origin: 31px 1px; animation: bot-sway 3.4s ease-in-out infinite; }
+/* a small waving paw that tucks behind the launcher at rest and waves on hover or greeting */
+.bot-hand { transform-origin: -2px 39px; opacity: 0; transform: translateX(10px) rotate(24deg) scale(.75); transition: opacity .22s ease, transform .28s cubic-bezier(.2, 1.3, .4, 1); }
+.bot-launch[aria-expanded="false"]:hover .bot-hand, .bot[data-greet="true"] .bot-hand, .bot[data-mood="happy"] .bot-hand { opacity: 1; transform: none; animation: bot-wave .55s ease-in-out 3; }
 /* the face follows the pointer a little and the eyes a little more, which reads as a head turning */
 .bot-lean { transform: translateX(calc(var(--bx, 0) * -1.3px)); transition: transform .18s ease-out; }
-.bot-face { transform: translate(calc(var(--bx, 0) * 1.3px), calc(var(--by, 0) * 1px)); transition: transform .18s ease-out; }
-.bot-eyes { transform: translate(calc(var(--bx, 0) * 2.6px), calc(var(--by, 0) * 2.2px)); transition: transform .18s ease-out; }
-.bot-launch:hover .bot-eye, .bot-launch[aria-expanded="true"] .bot-eye { animation: none; transform: scaleY(.55); }
-.bot-launch:hover .bot-smile, .bot-launch[aria-expanded="true"] .bot-smile { transform: scale(1.3); }
+.bot-launch .bot-face { transform: translate(calc(var(--bx, 0) * 1.3px), calc(var(--by, 0) * 1px)); transition: transform .18s ease-out; }
+.bot-launch .bot-eyes { transform: translate(calc(var(--bx, 0) * 2.6px), calc(var(--by, 0) * 2.2px)); transition: transform .18s ease-out; }
+
+/* hover / open resting warmth (overridden by explicit moods below) */
+.bot-launch:hover .bot-eye, .bot-launch[aria-expanded="true"] .bot-eye { animation: none; transform: scaleY(.58); }
+.bot-launch:hover .bot-smile, .bot-launch[aria-expanded="true"] .bot-smile { transform: scale(1.26); }
 .bot-launch:hover .bot-antenna { animation-duration: .7s; }
-.bot[data-state="thinking"] .bot-tip { animation: bot-pulse .45s ease-in-out infinite alternate; }
-.bot[data-state="thinking"] .bot-eyes { transform: translateY(-2.4px); }
+
+/* reactive moods on the launcher and header avatar (message thumbnails stay calm so earlier replies do not shift) */
+.bot[data-mood="happy"] :is(.bot-launch, .bot-avatar) .bot-eye { animation: none; transform: scaleY(.46); }
+.bot[data-mood="happy"] :is(.bot-launch, .bot-avatar) .bot-smile { transform: scale(1.36); }
+.bot[data-mood="happy"] :is(.bot-launch, .bot-avatar) .bot-cheek { opacity: .88; }
+.bot[data-mood="happy"] :is(.bot-launch, .bot-avatar) .bot-antenna { animation-duration: .55s; }
+.bot[data-mood="happy"] .bot-avatar { transform: translateY(-2px) rotate(4deg); }
+
+.bot[data-mood="thinking"] :is(.bot-launch, .bot-avatar) .bot-tip { animation: bot-pulse .42s ease-in-out infinite alternate; }
+.bot[data-mood="thinking"] :is(.bot-launch, .bot-avatar) .bot-eyes { transform: translate(2px, -2.5px); }
+.bot[data-mood="thinking"] :is(.bot-launch, .bot-avatar) .bot-eye { animation: none; transform: scaleY(.88); }
+.bot[data-mood="thinking"] :is(.bot-launch, .bot-avatar) .bot-smile { transform: scaleX(.55) translateY(.8px); }
+.bot[data-mood="thinking"] .bot-avatar { transform: rotate(-5deg); }
+
+.bot[data-mood="unsure"] :is(.bot-launch, .bot-avatar) .bot-eye-l { animation: none; transform: scaleY(1.06); }
+.bot[data-mood="unsure"] :is(.bot-launch, .bot-avatar) .bot-eye-r { animation: none; transform: scaleY(.52) translateY(1.2px); }
+.bot[data-mood="unsure"] :is(.bot-launch, .bot-avatar) .bot-smile { transform: scaleX(.62) translateY(1.2px) rotate(-11deg); }
+.bot[data-mood="unsure"] :is(.bot-launch, .bot-avatar) .bot-cheek { opacity: .25; }
+.bot[data-mood="unsure"] .bot-avatar { transform: rotate(6deg); }
 
 /* the hello bubble: on first load for a few seconds, then on hover or keyboard focus */
 .bot-bubble {
   position: absolute;
-  right: calc(100% + 14px);
+  right: calc(100% + 18px);
   bottom: 4px;
   width: max-content;
-  max-width: min(240px, calc(100vw - 118px));
+  max-width: min(240px, calc(100vw - 122px));
   padding: 9px 13px;
   border: 1px solid var(--line);
   border-radius: 16px 16px 4px 16px;
@@ -1295,9 +1318,9 @@ main { counter-reset: sec; }
 .bot-panel {
   display: flex;
   flex-direction: column;
-  width: min(376px, 100%);
-  max-height: min(580px, calc(100vh - 198px));
-  max-height: min(580px, calc(100dvh - 198px));
+  width: min(392px, 100%);
+  max-height: min(600px, calc(100vh - 198px));
+  max-height: min(600px, calc(100dvh - 198px));
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: var(--solid);
@@ -1308,8 +1331,25 @@ main { counter-reset: sec; }
   animation: bot-pop .24s cubic-bezier(.2, .9, .3, 1.15);
 }
 .bot-panel:focus { outline: none; }
-.bot-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 12px 12px 18px; border-bottom: 1px solid var(--line); }
-.bot-title strong { display: block; color: var(--ink); font: 700 1.1rem/1.2 var(--font-display); letter-spacing: -.01em; }
+.bot-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 12px 12px 16px; border-bottom: 1px solid var(--line); }
+.bot-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.bot-avatar {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 31px;
+  margin-top: 4px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--g1), var(--g2) 55%, var(--g3));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 14px -6px color-mix(in srgb, var(--g1) 65%, transparent);
+  transition: transform .25s cubic-bezier(.2, 1.2, .4, 1);
+}
+.bot-avatar .bot-eyes, .bot-mini .bot-eyes { transition: transform .2s ease; }
+.bot-head-acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.bot-head-acts .icon-btn { width: 34px; height: 34px; }
+.bot-head-acts .icon-btn .i { width: 16px; height: 16px; }
+.bot-title { min-width: 0; }
+.bot-title strong { display: block; color: var(--ink); font: 700 1.08rem/1.15 var(--font-display); letter-spacing: -.01em; }
 .bot-title span { display: block; margin-top: 3px; color: var(--muted); font-size: .75rem; line-height: 1.3; letter-spacing: .04em; }
 
 .bot-log {
@@ -1326,15 +1366,33 @@ main { counter-reset: sec; }
   scrollbar-color: var(--muted) transparent;
 }
 .bot-log:focus-visible { outline-offset: -3px; border-radius: 0; }
-.bot-msg { max-width: 94%; padding: 10px 13px; border-radius: 16px; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
-.bot-msg.from-bot { align-self: flex-start; border: 1px solid var(--line); border-bottom-left-radius: 5px; background: var(--bg); }
-.bot-msg.from-user { align-self: flex-end; border-bottom-right-radius: 5px; background: var(--ink); color: var(--bg); }
+.bot-row { display: flex; align-items: flex-start; gap: 8px; animation: bot-msg-in .22s cubic-bezier(.2, .8, .3, 1); }
+.bot-row.from-user-row { justify-content: flex-end; }
+.bot-mini {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 21px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--g1), var(--g2) 55%, var(--g3));
+}
+.bot-mini .bot-antenna, .bot-mini .bot-ear { display: none; }
+.bot-mini .bot-eye { animation: none; }
+
+.bot-msg { max-width: calc(100% - 34px); padding: 10px 13px; border-radius: 16px; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.bot-msg.from-bot { border: 1px solid var(--line); border-top-left-radius: 5px; background: var(--bg); }
+.bot-msg.from-user { max-width: 86%; border-bottom-right-radius: 5px; background: var(--ink); color: var(--bg); }
 .bot-msg p + p, .bot-msg p + .bot-acts { margin-top: 8px; }
 .bot-quote { margin: 8px 0 0; padding-left: 11px; border-left: 2px solid var(--accent); color: var(--ink); }
 .bot-list { display: grid; gap: 7px; margin-top: 8px; }
 .bot-list strong { color: var(--ink); font-weight: 600; }
+.bot-bullets { display: grid; gap: 5px; margin-top: 8px; }
+.bot-bullets li { position: relative; padding-left: 13px; }
+.bot-bullets li::before { content: ""; position: absolute; left: 0; top: .64em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .bot-snip { margin-top: 10px; padding-left: 11px; border-left: 2px solid var(--accent); }
 .bot-src { margin-bottom: 3px; color: var(--muted); font-size: .75rem; line-height: 1.4; letter-spacing: .04em; }
+.bot-hit { padding: 0 3px; border-radius: 4px; background: var(--accent-soft); color: var(--ink); }
 .bot-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .bot-act {
   display: inline-block;
@@ -1401,22 +1459,32 @@ main { counter-reset: sec; }
 @keyframes bot-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @keyframes bot-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
 @keyframes bot-pulse { to { transform: scale(1.5); } }
+@keyframes bot-wave { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(22deg); } }
 @keyframes bot-pop { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes bot-msg-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes bot-dot { 0%, 60%, 100% { opacity: .4; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
 
 @media (max-width: 560px) {
   .bot { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--kb, 0px)); gap: 22px; }
   .bot-panel { width: 100%; max-height: min(560px, calc(100vh - 180px)); max-height: min(560px, calc(100dvh - 180px)); }
 }
+@media (max-width: 400px) {
+  .bot-top { padding: 12px 10px 10px 12px; gap: 6px; }
+  .bot-head { gap: 9px; }
+  .bot-avatar { width: 32px; height: 28px; }
+}
 /* a short window (a phone on its side): the chat sits beside the bot and the suggestions make way */
 @media (max-height: 520px) {
-  .bot-panel { position: fixed; top: calc(var(--header-h) + 10px); right: 96px; bottom: 12px; width: min(376px, calc(100vw - 112px)); max-height: none; }
+  .bot-panel { position: fixed; top: calc(var(--header-h) + 10px); right: 96px; bottom: 12px; width: min(392px, calc(100vw - 112px)); max-height: none; }
   .bot-chips { display: none; }
 }
 @media (forced-colors: active) {
-  .bot-launch { border: 2px solid ButtonText; }
+  .bot-launch, .bot-avatar, .bot-mini { border: 2px solid ButtonText; }
+  .bot-hit { outline: 1px solid Highlight; }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .bot-hand { display: none; }
+}
 
 /* ---------- motion ---------- */
 html.js .reveal {

@@ -342,6 +342,12 @@
   }
 
   /* ---------- copy email ---------- */
+  // Some browsers leave the clipboard promise pending (for example behind a permission prompt),
+  // so give up after a moment and let the caller fall back.
+  const copyText = (text) => Promise.race([
+    navigator.clipboard.writeText(text),
+    new Promise((resolve, reject) => { window.setTimeout(() => reject(new Error('clipboard timed out')), 900); }),
+  ]);
   const copyBtn = $('#copyEmail');
   const copyLabel = $('#copyLabel');
   const emailLink = $('#emailLink');
@@ -354,15 +360,9 @@
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => { copyLabel.textContent = idle; }, 2400);
     };
-    // Some browsers leave the clipboard promise pending (for example behind a permission prompt),
-    // so give up after a moment and fall back to selecting the address.
-    const writeWithTimeout = (text) => Promise.race([
-      navigator.clipboard.writeText(text),
-      new Promise((resolve, reject) => { window.setTimeout(() => reject(new Error('clipboard timed out')), 900); }),
-    ]);
     copyBtn.addEventListener('click', async () => {
       try {
-        await writeWithTimeout(copyBtn.dataset.email);
+        await copyText(copyBtn.dataset.email);
         flash('copied');
       } catch (e) {
         // Clipboard unavailable or denied (for example on file://): select the address instead.
@@ -452,11 +452,24 @@
   const botPanel = $('#botPanel');
   const botLaunch = $('#botLaunch');
   const botLog = $('#botLog');
+  const botChips = $('#botChips');
+  const botClear = $('#botClear');
   const botForm = $('#botForm');
   const botInput = $('#botInput');
-  if (bot && botPanel && botLaunch && botLog && botForm && botInput) {
+  const botAvatarSvg = $('.bot-avatar .bot-svg', bot || document);
+  if (bot && botPanel && botLaunch && botLog && botChips && botForm && botInput) {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const mailLink = $('#emailLink');
+
+    // ----- mood: drives the header avatar and the launcher face
+    let moodTimer = 0;
+    function setMood(name, holdMs) {
+      window.clearTimeout(moodTimer);
+      bot.dataset.mood = name || 'idle';
+      if (holdMs) {
+        moodTimer = window.setTimeout(() => { bot.dataset.mood = 'idle'; }, holdMs);
+      }
+    }
 
     // ----- reading the page. Every fact the bot gives is text taken from the page at the moment it is asked.
     const textOf = (el) => {
@@ -476,14 +489,15 @@
       return out;
     };
 
-    // ----- words
+    // ----- words, stemming and synonyms (strictly pointing to words that actually appear on the page)
     const STOP = new Set(('a an and are as at be been but by can could did do does for from had has have he her him his how i if in into is it its ' +
       'me my of on or our she so than that the their them then there these they this to was we were what when where which who whom why will with would you your ' +
       'about tell show give know any some much many more most please also just use used uses using got get ritwik dalmia ritwiks ' +
-      'explain describe mean means want need like think say look find see there here now today well lot lots bit').split(' '));
+      'explain describe mean means want need like think say look find see there here now today well lot lots bit switch change turn set mode').split(' '));
     const IRREGULAR = {
       built: 'build', led: 'lead', wrote: 'write', written: 'write', ran: 'run', won: 'win', llms: 'llm', apis: 'api', db: 'database', dbs: 'database',
       eval: 'evaluation', evals: 'evaluation', evaluate: 'evaluation', evaluated: 'evaluation', evaluating: 'evaluation', agentic: 'agent',
+      jewelry: 'jewellery', jewellery: 'jewellery',
     };
     const fold = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019']/g, '');
     const stem = (word) => {
@@ -505,43 +519,135 @@
       if (w.length > 3 && w.endsWith('e')) w = w.slice(0, -1); // close, closed -> clos
       return w;
     };
-    const rawWords = (s) => (fold(s).match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w));
-    const tokens = (s) => rawWords(s).map(stem);
+    const SYNONYMS = {
+      ml: ['machine', 'learning', 'pytorch', 'scikit'],
+      dl: ['deep', 'learning', 'pytorch'],
+      nlp: ['nlp', 'bert', 'roberta', 'xlnet', 'language', 'semantic'],
+      rag: ['rag', 'semantic', 'retrieval', 'chunking'],
+      genai: ['llm', 'agent', 'gen'],
+      generative: ['llm', 'agent', 'gen'],
+      ocr: ['ocr', 'tesseract', 'opencv', 'scan'],
+      vision: ['vision', 'opencv', 'ocr'],
+      kg: ['knowledge', 'graph', 'rdf'],
+      graph: ['knowledge', 'graph', 'rdf'],
+      nl2sql: ['nl2sql', 'sql', 'query'],
+      text2sql: ['nl2sql', 'sql', 'query'],
+      sse: ['server', 'sent', 'event', 'async'],
+      streaming: ['server', 'sent', 'event', 'stream'],
+      auth: ['sso', 'saml', 'oauth', 'sign', 'access', 'rbac'],
+      sso: ['sso', 'saml', 'oauth', 'sign'],
+      login: ['sso', 'sign', 'access'],
+      signin: ['sso', 'sign', 'access'],
+      security: ['sso', 'rbac', 'access', 'privacy'],
+      gcp: ['google', 'cloud'],
+      cloud: ['google', 'cloud', 'docker', 'storage'],
+      postgres: ['postgresql', 'sql'],
+      ecommerce: ['jewellery', 'store', 'laravel', 'razorpay'],
+      store: ['jewellery', 'store', 'laravel'],
+      shop: ['jewellery', 'store', 'laravel'],
+      jewelry: ['jewellery', 'store'],
+      degree: ['mca', 'amity', 'university'],
+      masters: ['mca', 'amity'],
+      bachelors: ['bsc', 'science', 'university'],
+      cgpa: ['83', '89', 'mca'],
+      marks: ['83', '89', 'mca'],
+      percentage: ['83', '89', 'mca'],
+      backend: ['fastapi', 'flask', 'rest', 'api', 'python'],
+      api: ['rest', 'api', 'fastapi'],
+      latency: ['token', 'second', 'minute', 'call', 'fast'],
+      cost: ['token', 'call', '40'],
+      token: ['token', 'call', '40', 'llm'],
+      tokens: ['token', 'call', '40', 'llm'],
+      speed: ['second', 'minute', 'latency', 'fast'],
+      faster: ['second', 'minute', 'fast'],
+      gfg: ['geeksforgeeks'],
+      grounding: ['grounding', 'citation', 'claim', 'validator'],
+      hallucination: ['grounding', 'citation', 'claim', 'unsupported'],
+      hallucinations: ['grounding', 'citation', 'claim', 'unsupported'],
+      citation: ['citation', 'claim', 'grounding', 'validator'],
+      powerbi: ['power', 'bi', 'dax'],
+      bi: ['power', 'bi', 'dax'],
+      devops: ['docker', 'jenkins', 'ci', 'cd'],
+      cicd: ['ci', 'cd', 'docker', 'jenkins'],
+      rpa: ['rpa', 'sox', 'automation'],
+      chatbot: ['webex', 'bot', 'chatbot'],
+      bot: ['webex', 'bot', 'agent'],
+      claude: ['claude', 'anthropic'],
+      anthropic: ['claude', 'anthropic'],
+      ihub: ['anubhuti', 'iiit', 'kurukshetra'],
+      iiit: ['anubhuti', 'iiit', 'kurukshetra'],
+      nit: ['anubhuti', 'kurukshetra'],
+      kurukshetra: ['anubhuti', 'kurukshetra'],
+      research: ['anubhuti', 'nl2sql', 'research', 'rhetorical'],
+      forage: ['forage', 'switzerland'],
+      switzerland: ['forage', 'switzerland'],
+      legal: ['legal', 'contract', 'rhetorical'],
+      contracts: ['contract', 'clause', 'ocr'],
+      contract: ['contract', 'clause', 'ocr'],
+      forecasting: ['arima', 'forecast', 'wells', 'fargo'],
+      timeseries: ['arima', 'forecast'],
+      fraud: ['fraud', 'wells', 'fargo'],
+      police: ['rajasthan', 'police'],
+      payment: ['razorpay', 'shiprocket', 'store'],
+      delivery: ['shiprocket', 'store'],
+      razorpay: ['razorpay', 'store'],
+      shiprocket: ['shiprocket', 'store'],
+      bagisto: ['bagisto', 'laravel', 'store'],
+    };
+    const PHRASES = [
+      [/\bgen\s+ai\b/g, 'genai'],
+      [/\bmachine\s+learning\b/g, 'ml'],
+      [/\bdeep\s+learning\b/g, 'dl'],
+      [/\bcomputer\s+vision\b/g, 'vision'],
+      [/\bknowledge\s+graphs?\b/g, 'kg'],
+      [/\btext\s*to\s*sql\b/g, 'nl2sql'],
+      [/\bpower\s+bi\b/g, 'powerbi'],
+      [/\bci\s*\/\s*cd\b/g, 'cicd'],
+      [/\be[\s-]commerce\b/g, 'ecommerce'],
+      [/\btime\s+series\b/g, 'timeseries'],
+      [/\bsign[\s-]in\b/g, 'signin'],
+    ];
+    const normalizePhrases = (s) => {
+      let out = fold(s);
+      PHRASES.forEach(([re, rep]) => { out = out.replace(re, rep); });
+      return out;
+    };
+    const rawWords = (s) => (normalizePhrases(s).match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w));
     // Words that say what kind of answer is wanted, without making the question specific.
     const GENERIC = new Set(('experience career work job role position skill stack tool toolbox tech technical technology language framework project hackathon ' +
       'competition education degree study university college school qualification certification certified certificate cert credential badge article blog post ' +
       'writing explainer impact metric number result kpi stat statistic award recognition prize achievement win winner runner list all main top best key recent ' +
       'latest current kind type thing detail info information background summary overview introduction profile company employer year system solution product ' +
-      'case side open source portfolio ai build make made ship good great strong really very').split(' ').map(stem));
+      'case side open source portfolio ai build make made ship good great strong really very internship intern').split(' ').map(stem));
 
     // ----- the index: one entry per sentence-sized piece of the page
     let docs = null;
-    let vocab = null; // stem -> number of entries that contain it
-    let surface = null; // stem -> a word from the page that has that stem, for showing to people
+    let vocab = null;
+    let surface = null;
     let averageLength = 1;
     function buildIndex() {
       docs = [];
       vocab = new Map();
       surface = new Map();
-      const add = (label, text, act, extra) => {
+      const add = (label, text, act, extra, boost) => {
         if (!text || text.length < 6) return;
         const counts = new Map();
-        const words = rawWords(`${label} ${text} ${extra || ''}`);
+        const words = (fold(`${label} ${text} ${extra || ''}`).match(/[a-z0-9]+/g) || []).filter((w) => !STOP.has(w));
         words.forEach((w) => {
           const t = stem(w);
           counts.set(t, (counts.get(t) || 0) + 1);
           if (!surface.has(t)) surface.set(t, w);
         });
-        docs.push({ label, text, act, counts, length: words.length });
+        docs.push({ label, text, act, counts, length: words.length, boost: boost || 1 });
       };
 
       $$('.timeline .job').forEach((job) => {
         const where = `${textOf($('h3', job))} · ${textOf($('.job-role', job))}`;
-        add(where, textOf($('.job-desc', job)), { el: job });
-        $$('.impact li', job).forEach((li) => add(where, textOf(li), { el: job }));
+        add(where, textOf($('.job-desc', job)), { el: job }, '', 1.25);
+        $$('.impact li', job).forEach((li) => add(where, textOf(li), { el: job }, '', 1.15));
         $$('.solutions li', job).forEach((li) => {
           const button = $('[data-open-case]', li);
-          if (button) add(`AI solution · ${textOf(button)}`, textOf($(':scope > span', li)), { open: button.dataset.openCase, name: textOf(button) });
+          if (button) add(`AI solution · ${textOf(button)}`, textOf($(':scope > span', li)), { open: button.dataset.openCase, name: textOf(button) }, 'PwC India', 1.25);
         });
       });
       $$('.case-dialog').forEach((dialog) => {
@@ -549,24 +655,28 @@
         const label = `Case study · ${title}`;
         const act = { open: dialog.id, name: title };
         const where = textOf($('.case-where', dialog));
-        add(label, textOf($('.case-sum', dialog)), act, where);
-        $$('.case-points li', dialog).forEach((li) => add(label, textOf(li), act, where));
+        add(label, textOf($('.case-sum', dialog)), act, where, 1.2);
+        $$('.case-points li', dialog).forEach((li) => add(label, textOf(li), act, where, 1.1));
         const chips = $('.chips', dialog);
-        if (chips) add(label, `${chips.getAttribute('aria-label') || 'Stack'}: ${$$('li', chips).map(textOf).join(', ')}`, act);
+        if (chips) add(label, `${chips.getAttribute('aria-label') || 'Stack'}: ${$$('li', chips).map(textOf).join(', ')}`, act, where, 1);
       });
       $$('#projectList .project').forEach((card) => {
         const parts = $$(':scope > p:not(.project-tag)', card).map(textOf).filter(Boolean);
-        add(`Project · ${textOf($('h3', card))}`, parts.join(' '), { el: card }, textOf($('.project-tag', card)));
+        add(`Project · ${textOf($('h3', card))}`, parts.join(' '), { el: card }, textOf($('.project-tag', card)), 1.05);
       });
       $$('#skills .tool-group').forEach((group) => {
-        add(`Skills · ${textOf($('h3', group))}`, $$('.chips li', group).map(textOf).join(', '), { go: 'skills' });
+        add(`Skills · ${textOf($('h3', group))}`, $$('.chips li', group).map(textOf).join(', '), { go: 'skills' }, '', 1.05);
       });
       $$('#education .cred').forEach((group) => {
         const heading = textOf($('h3', group));
-        $$('li', group).forEach((li) => add(heading, `${textOf($('strong', li))} · ${textOf($(':scope > span', li))}`, { go: 'education' }));
+        const b = /cert/i.test(heading) ? 0.85 : 1; // keep experience and case studies ahead of a single badge
+        $$('li', group).forEach((li) => {
+          const itemTitle = textOf($('strong', li));
+          add(`${heading} · ${itemTitle}`, `${itemTitle} · ${textOf($(':scope > span', li))}`, { go: 'education' }, '', b);
+        });
       });
       $$('#impact .metric').forEach((m) => {
-        add('Impact', `${textOf($('strong', m))} ${textOf($('.metric-label', m))} (${textOf($('.metric-note', m))})`, { go: 'impact' });
+        add('Impact', `${textOf($('strong', m))} ${textOf($('.metric-label', m))} (${textOf($('.metric-note', m))})`, { go: 'impact' }, '', 1.1);
       });
       $$('#impact .chart').forEach((chart) => {
         const label = `Impact · ${textOf($('figcaption strong', chart))}`;
@@ -585,16 +695,22 @@
         const title = textOf($('h3', post));
         const where = textOf($('.post-where', post)) || textOf($('.posts-label', post.closest('.posts-more') || post));
         const text = [textOf($('.post-desc', post)), textOf($('.post-meta', post))].filter(Boolean).join(' · ') || where;
-        add(`Article · ${title}`, text, link ? { href: link.href, label: 'read the article' } : { go: 'writing' }, where);
+        add(`Article · ${title}`, text, link ? { href: link.href, label: 'read the article' } : { go: 'writing' }, where, 1);
       });
-      add('Summary', textOf($('.rsum-summary')), { go: 'experience' });
-      add('Introduction', textOf($('.lede')), { go: 'experience' });
+      add('Summary', textOf($('.rsum-summary')), { go: 'experience' }, '', 0.9);
+      add('Introduction', textOf($('.lede')), { go: 'experience' }, '', 0.85);
 
       docs.forEach((d) => d.counts.forEach((count, t) => vocab.set(t, (vocab.get(t) || 0) + 1)));
       averageLength = docs.reduce((sum, d) => sum + d.length, 0) / Math.max(1, docs.length);
     }
 
-    // BM25 over the entries. "must" holds the words that make the question specific: an entry needs at least one.
+    function expandWord(w) {
+      const list = SYNONYMS[w] || SYNONYMS[stem(w)];
+      if (!list) return [];
+      return list.map(stem).filter((t) => vocab.has(t));
+    }
+
+    // BM25 over the entries. "must" holds the specific terms (after synonym/typo expansion): an entry needs at least one.
     function search(queryTokens, must) {
       const unique = Array.from(new Set(queryTokens)).filter((t) => vocab.has(t));
       const total = docs.length;
@@ -608,14 +724,14 @@
           const idf = Math.log(1 + (total - vocab.get(t) + 0.5) / (vocab.get(t) + 0.5));
           score += (idf * f * 2.4) / (f + 1.4 * (0.25 + (0.75 * d.length) / averageLength));
         });
-        if (score > 0) scored.push({ d, score });
+        if (score > 0) scored.push({ d, score: score * d.boost });
       });
       scored.sort((a, b) => b.score - a.score);
       const picked = [];
       const perLabel = new Map();
       for (let i = 0; i < scored.length && picked.length < 3; i++) {
         const entry = scored[i];
-        if (entry.score < scored[0].score * 0.6) break;
+        if (entry.score < scored[0].score * 0.55) break;
         const seen = perLabel.get(entry.d.label) || 0;
         const sameThing = picked.some((p) => p.act.open && p.act.open === entry.d.act.open);
         if (seen >= 1 || sameThing) continue;
@@ -625,7 +741,6 @@
       return picked;
     }
 
-    // A word the page does not have may be a typo for one it does.
     function editDistance(a, b) {
       const row = Array.from({ length: b.length + 1 }, (_, i) => i);
       for (let i = 1; i <= a.length; i++) {
@@ -655,41 +770,184 @@
       return best;
     }
 
-    // ----- answers that are put together from named parts of the page
-    const emailAct = () => (mailLink ? [{ href: mailLink.href, label: textOf(mailLink) }] : []);
+    // ----- suggested-question chips (adapt to what was just asked)
+    const CHIP_ABOUT = { label: 'What does Ritwik do?', ask: 'about' };
+    const CHIP_SOL = { label: 'AI systems he has built', ask: 'solutions' };
+    const CHIP_STACK = { label: 'Tech stack', ask: 'stack' };
+    const CHIP_EXP = { label: 'Experience', ask: 'experience' };
+    const CHIP_PWC = { label: 'PwC work', ask: 'pwc' };
+    const CHIP_CISCO = { label: 'Cisco work', ask: 'cisco' };
+    const CHIP_IMPACT = { label: '2026 impact', ask: 'impact' };
+    const CHIP_CLAUDE = { label: 'Claude certifications', ask: 'claude' };
+    const CHIP_WHY = { label: 'Why hire Ritwik?', ask: 'why' };
+    const CHIP_CONTACT = { label: 'Contact', ask: 'contact' };
+    const CHIP_RESUME = { label: 'Résumé PDF', ask: 'resume' };
+    const CHIP_WRITING = { label: 'Articles', ask: 'writing' };
+    const CHIP_VIEW = { toggleView: true };
+    const CHIP_THEME = { toggleTheme: true };
+    const DEFAULT_CHIPS = [CHIP_ABOUT, CHIP_SOL, CHIP_STACK, CHIP_EXP, CHIP_CONTACT];
+
+    function setChips(list) {
+      botChips.textContent = '';
+      (list && list.length ? list : DEFAULT_CHIPS).forEach((spec) => {
+        let label = spec.label;
+        let intent = spec.ask;
+        if (spec.toggleTheme) {
+          const dark = root.dataset.theme === 'dark';
+          label = dark ? 'Light mode' : 'Dark mode';
+          intent = dark ? 'light' : 'dark';
+        } else if (spec.toggleView) {
+          const rec = root.dataset.mode === 'recruiter';
+          label = rec ? 'Full site' : 'Recruiter view';
+          intent = rec ? 'viewFull' : 'viewRecruiter';
+        }
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.addEventListener('click', () => ask(label, intent));
+        li.append(b);
+        botChips.append(li);
+      });
+    }
+
+    // ----- structured answers read directly from named parts of the page
+    const emailAct = () => {
+      if (!mailLink) return [];
+      const addr = textOf(mailLink);
+      return [{ href: mailLink.href, label: addr }, { copy: addr, label: 'copy email' }];
+    };
+    const jobByName = (re) => $$('.timeline .job').find((j) => re.test(textOf($('h3', j))));
+    const casesByWhere = (re) => $$('.case-dialog').filter((d) => re.test(textOf($('.case-where', d))));
+    const companyAnswer = (re, chips, extraActs, includeCases) => {
+      const job = jobByName(re);
+      if (!job) return null;
+      const when = textNodes($('.job-when', job)).join(' · ');
+      const bullets = $$('.impact li', job).map(textOf);
+      const acts = [];
+      if (extraActs) acts.push(...extraActs);
+      if (includeCases) {
+        casesByWhere(re).forEach((d) => acts.push({ open: d.id, label: textOf($('h3', d)) }));
+      }
+      acts.push({ el: job, label: 'show in experience' });
+      return {
+        text: `${textOf($('h3', job))} — ${textOf($('.job-role', job))} (${when}).`,
+        more: textOf($('.job-desc', job)),
+        bullets,
+        acts,
+        chips,
+      };
+    };
+
     const ANSWERS = {
-      hello: () => ({ text: 'Hi! Ask me about Ritwik’s work, skills or experience, or pick a question below.' }),
-      thanks: () => ({ text: 'Any time. I’ll be down here in the corner.' }),
-      bot: () => ({
-        text: 'I’m Ardy, a small bot that lives on this page. I search what is written here and point you to it. There is no LLM behind me, and nothing you type leaves your browser. The real agents are in the work section.',
-        acts: [{ go: 'work', label: 'see the real agents' }],
+      hello: () => ({
+        mood: 'happy',
+        text: 'Hi! Ask me about Ritwik’s work, skills or experience — or tell me to switch to dark mode or recruiter view.',
+        chips: DEFAULT_CHIPS,
       }),
-      hire: () => ({ text: 'That’s one for Ritwik himself. I only know what is written on this page.', acts: emailAct() }),
+      thanks: () => ({
+        mood: 'happy',
+        text: 'Any time! I’ll be right here in the corner if you want to explore more.',
+        chips: [CHIP_SOL, CHIP_RESUME, CHIP_CONTACT, CHIP_THEME],
+      }),
+      bot: () => ({
+        mood: 'happy',
+        text: 'I’m Ardy, a small bot that lives on this page. I search what is written here and point you to it — no LLM, and nothing you type leaves your browser. You can also ask me to switch to dark/light mode, change the accent colour (teal, indigo, coral, rose), or open recruiter view. The real AI agents are in the work section.',
+        acts: [{ go: 'work', label: 'see the real agents' }],
+        chips: [CHIP_SOL, CHIP_WHY, CHIP_THEME, CHIP_VIEW],
+      }),
+      dark: () => {
+        setTheme('dark', true);
+        return { mood: 'happy', text: 'Switched to dark mode.', chips: [CHIP_THEME, CHIP_VIEW, CHIP_SOL, CHIP_CONTACT] };
+      },
+      light: () => {
+        setTheme('light', true);
+        return { mood: 'happy', text: 'Switched to light mode.', chips: [CHIP_THEME, CHIP_VIEW, CHIP_SOL, CHIP_CONTACT] };
+      },
+      viewRecruiter: () => {
+        setView('recruiter');
+        return { mood: 'happy', text: 'Switched to recruiter view — summary, experience, impact, skills, education and writing.', chips: [CHIP_VIEW, CHIP_RESUME, CHIP_WHY, CHIP_SOL] };
+      },
+      viewFull: () => {
+        setView('full');
+        return { mood: 'happy', text: 'Switched back to the full site with work cards, charts and all projects.', chips: [CHIP_VIEW, CHIP_SOL, CHIP_IMPACT, CHIP_EXP] };
+      },
+      hire: () => ({
+        mood: 'unsure',
+        text: 'That’s one for Ritwik himself — I only know what is written on this page.',
+        acts: emailAct(),
+        chips: [CHIP_WHY, CHIP_RESUME, CHIP_EXP, CHIP_SOL],
+      }),
       resume: () => {
         const pdf = $('.rsum-actions a[href]');
         return {
           text: 'Two ways to get the short version:',
           acts: [].concat(pdf ? [{ href: pdf.href, label: textOf(pdf) }] : [], [{ view: 'recruiter', label: 'open the recruiter view' }]),
+          chips: [CHIP_WHY, CHIP_PWC, CHIP_CONTACT, CHIP_IMPACT],
         };
       },
       contact: () => ({
+        mood: 'happy',
         text: 'Email is the direct line. The rest of his profiles are here too:',
         acts: emailAct().concat($$('.contact-links a').map((a) => ({ href: a.href, label: textOf(a) }))),
+        chips: [CHIP_RESUME, CHIP_ABOUT, CHIP_SOL, CHIP_VIEW],
       }),
-      location: () => ({ text: 'From the top of the page:', quote: textOf($('.status')), acts: [{ go: 'contact' }] }),
-      about: () => ({ text: 'In his own words, from the top of the page:', quote: textOf($('.lede')), acts: [{ go: 'experience' }, { view: 'recruiter', label: 'open the recruiter view' }] }),
+      location: () => ({
+        text: 'From the top of the page:',
+        quote: textOf($('.status')),
+        acts: [{ go: 'contact' }],
+        chips: [CHIP_EXP, CHIP_ABOUT, CHIP_CONTACT],
+      }),
+      about: () => ({
+        text: 'In his own words, from the top of the page:',
+        quote: textOf($('.lede')),
+        acts: [{ go: 'experience' }, { view: 'recruiter', label: 'open the recruiter view' }],
+        chips: [CHIP_SOL, CHIP_EXP, CHIP_IMPACT, CHIP_CLAUDE],
+      }),
+      why: () => {
+        const metrics = $$('#impact .metric').slice(0, 4).map((m) => `${textOf($('strong', m))} — ${textOf($('.metric-label', m))}`);
+        const claudeCount = $$('#education .cred-full li').filter((li) => /claude|anthropic/i.test(textOf(li))).length;
+        if (claudeCount) metrics.push(`${claudeCount} Claude certifications from Anthropic (2026)`);
+        const picks = ['case-platform', 'case-evals', 'case-metrics']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean)
+          .map((d) => ({ open: d.id, label: textOf($('h3', d)) }));
+        return {
+          mood: 'happy',
+          text: 'The quick pitch, pulled straight from his résumé summary and 2026 impact:',
+          quote: textOf($('.rsum-summary')),
+          bullets: metrics,
+          acts: picks.concat([{ view: 'recruiter', label: 'open the recruiter view' }]),
+          chips: [CHIP_SOL, CHIP_CLAUDE, CHIP_RESUME, CHIP_CONTACT],
+        };
+      },
+      pwc: () => companyAnswer(/pwc/i, [CHIP_SOL, CHIP_CISCO, CHIP_IMPACT, CHIP_STACK], [{ ask: 'solutions', label: 'see all 8 AI solutions' }], false),
+      cisco: () => companyAnswer(/cisco/i, [CHIP_PWC, CHIP_EXP, CHIP_IMPACT, CHIP_STACK], [], true),
+      ihub: () => companyAnswer(/anubhuti/i, [CHIP_PWC, CHIP_WRITING, CHIP_STACK, CHIP_EXP], [], true),
+      claude: () => {
+        const rows = $$('#education .cred-full li').filter((li) => /claude|anthropic/i.test(textOf(li)));
+        return {
+          mood: 'happy',
+          text: `${rows.length} Claude certifications, all issued by Anthropic:`,
+          items: rows.map((li) => ({ term: textOf($('strong', li)), text: textOf($(':scope > span', li)) })),
+          acts: rows.map((li) => $('a[href]', li)).filter(Boolean).map((a) => ({ href: a.href, label: `badge: ${textOf(a).replace(/^Claude Certified\s*/i, '')}` })).concat([{ go: 'education', label: 'all certifications' }]),
+          chips: [CHIP_SOL, CHIP_STACK, CHIP_WHY, CHIP_EXP],
+        };
+      },
       solutions: () => {
         const buttons = $$('.solutions [data-open-case]');
         const job = buttons.length ? buttons[0].closest('.job') : null;
         return {
           text: `${buttons.length} AI solutions are listed under ${textOf($('h3', job))}. Pick one to see how it works:`,
           acts: buttons.map((b) => ({ open: b.dataset.openCase, label: textOf(b) })),
+          chips: [CHIP_PWC, CHIP_IMPACT, CHIP_STACK, CHIP_VIEW],
         };
       },
       stack: () => ({
         text: 'From the skills section:',
         items: $$('#skills .tool-group').map((g) => ({ term: textOf($('h3', g)), text: $$('.chips li', g).map(textOf).join(', ') })),
         acts: [{ go: 'skills' }],
+        chips: [CHIP_SOL, CHIP_CLAUDE, CHIP_EXP, CHIP_WHY],
       }),
       experience: () => {
         const jobs = $$('.timeline .job');
@@ -699,7 +957,8 @@
             const when = textNodes($('.job-when', job));
             return { term: textOf($('h3', job)), text: [textOf($('.job-role', job))].concat(when).join(' · ') };
           }),
-          acts: [{ go: 'experience' }],
+          acts: [{ ask: 'pwc', label: 'PwC details' }, { ask: 'cisco', label: 'Cisco details' }, { go: 'experience' }],
+          chips: [CHIP_SOL, CHIP_IMPACT, CHIP_CLAUDE, CHIP_RESUME],
         };
       },
       certs: () => {
@@ -707,29 +966,35 @@
         return {
           text: `${rows.length} certifications, newest first:`,
           items: rows.map((li) => ({ term: textOf($('strong', li)), text: textOf($(':scope > span', li)) })),
-          acts: [{ go: 'education' }],
+          acts: [{ ask: 'claude', label: 'Claude badge links' }, { go: 'education' }],
+          chips: [CHIP_STACK, CHIP_EXP, CHIP_SOL, CHIP_WHY],
         };
       },
       education: () => ({
         text: 'From the education section:',
         items: $$('#education .cred:not(.cred-wide):not(.cred-full) li').map((li) => ({ term: textOf($('strong', li)), text: textOf($(':scope > span', li)) })),
         acts: [{ go: 'education' }],
+        chips: [CHIP_CLAUDE, CHIP_EXP, CHIP_STACK, CHIP_RESUME],
       }),
       awards: () => ({
+        mood: 'happy',
         text: 'From the recognition list:',
         items: $$('#education .cred-wide li').map((li) => ({ term: textOf($('strong', li)), text: textOf($(':scope > span', li)) })),
         acts: [{ go: 'education' }],
+        chips: [CHIP_IMPACT, CHIP_EXP, CHIP_SOL, CHIP_WHY],
       }),
       impact: () => ({
         text: textOf($('#impact .sec-head h2')),
         items: $$('#impact .metric').map((m) => ({ term: textOf($('strong', m)), text: `${textOf($('.metric-label', m))} (${textOf($('.metric-note', m))})` })),
         acts: [{ go: 'impact' }],
+        chips: [CHIP_SOL, CHIP_PWC, CHIP_WHY, CHIP_VIEW],
       }),
       projects: () => ({
         text: 'Projects on the page, by kind:',
         items: $$('.filter[data-filter]').map((b) => ({ term: textOf($('.count', b)), text: textNodes(b)[0] })),
-        more: 'Name a topic and I’ll look for it.',
+        more: 'Name a topic (for example ARIMA, jewellery store, or hackathon) and I’ll look for it.',
         acts: [{ go: 'projects' }],
+        chips: [CHIP_SOL, CHIP_WRITING, CHIP_STACK, CHIP_EXP],
       }),
       writing: () => {
         const medium = $$('#writing .posts-more .post').length;
@@ -737,20 +1002,26 @@
           text: textOf($('#writing .sec-sub')),
           more: medium ? `Plus ${medium} earlier posts on Medium (titles listed on the full site).` : '',
           acts: $$('#writing .post h3 a').map((a) => ({ href: a.href, label: textOf(a) })).concat([{ go: 'writing' }]),
+          chips: [CHIP_SOL, CHIP_STACK, CHIP_EXP, CHIP_CONTACT],
         };
       },
     };
-    // These win whatever else the question says.
+
+    const ACCENT_CMD = /^(?:(?:change|switch|set)\s+(?:the\s+)?)?(?:accent|colou?r|theme)\s+(?:to\s+)?(teal|indigo|coral|rose)$|^(teal|indigo|coral|rose)(?:\s+(?:accent|colou?r|theme))?$/;
     const HARD = [
       ['hello', /^(hi|hey|hello|hola|namaste|yo|good (morning|afternoon|evening))\b[\s!.,]*$/],
       ['thanks', /^(thanks|thank you|thx|ty|great|cool|nice|ok|okay|bye|goodbye)\b[\s!.,]*$/],
-      ['bot', /\b(who|what) are you\b|\byour name\b|\bare you (a|an|the|real|human|ai)\b|\bhow do you work\b|\bwhat can you\b|\bwhich (model|llm)\b|\bardy\b|^help\b/],
+      ['dark', /\b(dark\s*(mode|theme)|turn\s*on\s*dark|turn\s*off\s*(the\s*)?lights|switch\s*to\s*dark)\b/],
+      ['light', /\b(light\s*(mode|theme)|bright\s*mode|turn\s*on\s*(the\s*)?(lights|light)|switch\s*to\s*light)\b/],
+      ['viewRecruiter', /\b(recruiter\s*(view|mode)|compact\s*view|switch\s*to\s*recruiter)\b/],
+      ['viewFull', /\b(full\s*(site|view|mode|portfolio)|switch\s*to\s*full)\b/],
+      ['bot', /\b(who|what) are you\b|\byour name\b|\bare you (a|an|the|real|human|ai|bot)\b|\bhow do you work\b|\bwhat can you\b|\bwhich (model|llm)\b|\bardy\b|^help\b/],
+      ['why', /\bwhy\b.*\b(hire|pick|choose|ritwik|him)\b|\b(good fit|strong fit|strengths|elevator pitch|pitch me|stand out)\b/],
       ['hire', /\b(hire|hiring|available|availability|open to|notice period|salary|ctc|compensation|relocat\w*|visa|joining|looking for (a )?(job|role|work))\b/],
       ['resume', /\b(resume|cv|curriculum)\b/],
       ['contact', /\b(contact|reach|e-?mail|mail id|linkedin|github|phone|mobile|whatsapp|get in touch|connect with|socials?)\b/],
       ['location', /\bwhere\b.*\b(based|live|lives|located|from)\b|\b(location|city|country|timezone)\b/],
     ];
-    // These answer a general question. A specific one ("experience with FastAPI") goes to the search instead.
     const SOFT = [
       ['about', /\bwho is\b|\bwhat does (he|ritwik) do\b|\babout (him|ritwik)\b|\b(introduce|introduction|summary|summarise|summarize|overview|background|profile|tldr)\b/],
       ['solutions', /\b(ai|llm|agent)\w*\b.*\b(solutions?|systems?|projects?|products?|work|built|build|made|shipped)\b|\bwhat (has|did) (he|ritwik) (built|build|made|make|ship)|\bcase stud/],
@@ -766,55 +1037,93 @@
 
     function answerFor(question) {
       if (!docs) buildIndex();
-      const q = fold(question);
+      const q = fold(question).trim();
+      const accentMatch = ACCENT_CMD.exec(q);
+      if (accentMatch) {
+        const color = accentMatch[1] || accentMatch[2];
+        setAccent(color, true);
+        return { mood: 'happy', text: `Switched the accent colour to ${color}.`, chips: [CHIP_THEME, CHIP_SOL, CHIP_ABOUT, CHIP_CONTACT] };
+      }
       const hard = HARD.find((pair) => pair[1].test(q));
       if (hard) return ANSWERS[hard[0]]();
       const soft = SOFT.find((pair) => pair[1].test(q));
 
-      // the words that make this question about something in particular
       const corrected = [];
       const specific = [];
+      const expanded = [];
       const unknown = [];
+      const directRaw = [];
       rawWords(question).forEach((w) => {
         const t = stem(w);
         if (GENERIC.has(t)) return;
+        const syn = expandWord(w);
         if (vocab.has(t)) {
           specific.push(t);
+          directRaw.push(t);
+          syn.forEach((s) => expanded.push(s));
+          return;
+        }
+        if (syn.length) {
+          syn.forEach((s) => { specific.push(s); expanded.push(s); });
+          directRaw.push(t);
           return;
         }
         const near = closestKnown(t);
         if (near) {
           specific.push(near);
+          directRaw.push(near);
           corrected.push([w, surface.get(near) || near]);
         } else {
           unknown.push(w);
         }
       });
 
-      if (soft && soft[0] === 'solutions' && !unknown.length && specific.every((t) => t === 'agent' || t === 'llm')) {
+      const only = (allowed) => !unknown.length && directRaw.length > 0 && directRaw.every((t) => allowed.includes(t));
+      if (only(['pwc', 'india']) && (!soft || !['certs', 'solutions'].includes(soft[0]))) return ANSWERS.pwc();
+      if (only(['cisco', 'system']) && (!soft || soft[0] !== 'certs')) return ANSWERS.cisco();
+      if (only(['ihub', 'anubhuti', 'iiit', 'delhi', 'nit', 'kurukshetra'])) return ANSWERS.ihub();
+      if (only(['claud', 'anthropic'])) return ANSWERS.claude();
+      if (soft && soft[0] === 'solutions' && !unknown.length && directRaw.every((t) => ['agent', 'llm', 'pwc', 'genai'].includes(t))) {
         return ANSWERS.solutions();
       }
+
       const missing = unknown.slice(0, 3).map((w) => `“${w}”`).join(' or ');
       if (specific.length) {
-        const found = search(tokens(question).concat(specific), specific);
+        const allTerms = rawWords(question).map(stem).concat(specific, expanded);
+        const found = search(allTerms, specific);
         if (found.length) {
           let lead = 'Here is what the page says:';
           if (corrected.length) lead = `I couldn’t find “${corrected[0][0]}” on this page, so I looked for “${corrected[0][1]}”:`;
           else if (unknown.length) lead = `I couldn’t find ${missing} on this page. Here is what it says about the rest:`;
-          return { text: lead, snips: found };
+          return {
+            text: lead,
+            snips: found,
+            terms: Array.from(new Set(specific.concat(expanded))),
+            chips: [CHIP_SOL, CHIP_STACK, CHIP_EXP, CHIP_CONTACT],
+          };
         }
       }
       if (soft && !unknown.length) return ANSWERS[soft[0]]();
       if (unknown.length) {
-        return { text: `I couldn’t find ${missing} on this page. That only means it isn’t written here. Ritwik can tell you more:`, acts: emailAct() };
+        return {
+          mood: 'unsure',
+          text: `I couldn’t find ${missing} on this page. That only means it isn’t written here. Ritwik can tell you more:`,
+          acts: emailAct(),
+          chips: [CHIP_STACK, CHIP_SOL, CHIP_EXP, CHIP_RESUME],
+        };
       }
-      const loose = tokens(question);
+      const loose = rawWords(question).map(stem);
       const found = loose.length ? search(loose, []) : [];
-      if (found.length) return { text: 'Here is what the page says:', snips: found };
-      return { text: 'I couldn’t find that on this page, and the page is all I know. Try one of the questions below, or ask Ritwik directly:', acts: emailAct() };
+      if (found.length) return { text: 'Here is what the page says:', snips: found, terms: loose, chips: [CHIP_SOL, CHIP_EXP, CHIP_STACK] };
+      return {
+        mood: 'unsure',
+        text: 'I couldn’t find that on this page, and the page is all I know. Try one of the questions below, or ask Ritwik directly:',
+        acts: emailAct(),
+        chips: DEFAULT_CHIPS,
+      };
     }
 
-    // ----- drawing the conversation. Text always goes in as text, never as HTML.
+    // ----- drawing the conversation. Text always goes in as text nodes, never as HTML.
     const make = (tag, className, text) => {
       const el = document.createElement(tag);
       if (className) el.className = className;
@@ -822,6 +1131,26 @@
       return el;
     };
     const short = (text) => (text.length > 300 ? `${text.slice(0, text.lastIndexOf(' ', 290))} …` : text);
+    function appendHighlighted(parent, text, matchSet) {
+      if (!matchSet || !matchSet.size) {
+        parent.textContent = text;
+        return;
+      }
+      text.split(/([A-Za-z0-9]+)/).forEach((part) => {
+        if (!part) return;
+        if (part.length >= 2 && /[A-Za-z0-9]/.test(part[0]) && matchSet.has(stem(fold(part)))) {
+          parent.append(make('mark', 'bot-hit', part));
+        } else {
+          parent.append(document.createTextNode(part));
+        }
+      });
+    }
+    function miniAvatar() {
+      const wrap = make('span', 'bot-mini');
+      wrap.setAttribute('aria-hidden', 'true');
+      if (botAvatarSvg) wrap.append(botAvatarSvg.cloneNode(true));
+      return wrap;
+    }
     function actionNode(act) {
       if (act.href) {
         const a = make('a', 'bot-act', act.label);
@@ -838,7 +1167,26 @@
       const leaveOnPhones = () => {
         if (window.innerWidth < 720) setOpen(false, false); // the chat would cover what it points at
       };
-      if (act.open) {
+      if (act.copy) {
+        b.textContent = act.label || 'copy email';
+        b.addEventListener('click', async () => {
+          const idle = act.label || 'copy email';
+          try {
+            await copyText(act.copy);
+            b.textContent = 'copied!';
+            announce('Email copied.');
+            setMood('happy', 1800);
+          } catch (e) {
+            b.textContent = 'select email';
+            leaveOnPhones();
+            if (mailLink) showElement(mailLink);
+          }
+          window.setTimeout(() => { b.textContent = idle; }, 2200);
+        });
+      } else if (act.ask) {
+        b.textContent = act.label;
+        b.addEventListener('click', () => ask(act.label, act.ask));
+      } else if (act.open) {
         b.textContent = act.label || 'how it works';
         if (!act.label && act.name) b.append(make('span', 'sr', `: ${act.name}`));
         b.setAttribute('aria-haspopup', 'dialog');
@@ -859,16 +1207,25 @@
         b.textContent = act.label;
         b.addEventListener('click', () => {
           leaveOnPhones();
-          setView(act.view, b);
+          setView(act.view);
         });
       }
       return b;
     }
     function messageNode(answer) {
+      const row = make('div', 'bot-row');
+      row.append(miniAvatar());
       const box = make('div', 'bot-msg from-bot');
       box.append(make('span', 'sr', 'Ardy: '));
+      const matchSet = answer.terms ? new Set(answer.terms) : null;
       if (answer.text) box.append(make('p', '', answer.text));
       if (answer.quote) box.append(make('blockquote', 'bot-quote', answer.quote));
+      if (answer.more && answer.bullets) box.append(make('p', '', answer.more));
+      if (answer.bullets && answer.bullets.length) {
+        const list = make('ul', 'bot-bullets');
+        answer.bullets.forEach((line) => list.append(make('li', '', line)));
+        box.append(list);
+      }
       if (answer.items && answer.items.length) {
         const list = make('ul', 'bot-list');
         answer.items.forEach((item) => {
@@ -880,57 +1237,90 @@
       }
       (answer.snips || []).forEach((d) => {
         const snip = make('div', 'bot-snip');
-        snip.append(make('p', 'bot-src mono', d.label), make('p', '', short(d.text)));
+        snip.append(make('p', 'bot-src mono', d.label));
+        const body = make('p');
+        appendHighlighted(body, short(d.text), matchSet);
+        snip.append(body);
         const acts = make('div', 'bot-acts');
         acts.append(actionNode(d.act));
         snip.append(acts);
         box.append(snip);
       });
-      if (answer.more) box.append(make('p', '', answer.more));
+      if (answer.more && !answer.bullets) box.append(make('p', '', answer.more));
       if (answer.acts && answer.acts.length) {
         const acts = make('div', 'bot-acts');
         answer.acts.forEach((act) => acts.append(actionNode(act)));
         box.append(acts);
       }
-      return box;
+      row.append(box);
+      return row;
     }
     function scrollLogTo(node) {
       const top = Math.max(0, node.offsetTop - 10);
       if (typeof botLog.scrollTo === 'function') botLog.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       else botLog.scrollTop = top;
     }
+    function appendWelcome() {
+      botLog.append(messageNode({
+        text: 'Hi, I’m Ardy. I know this page by heart — ask me about Ritwik’s work, skills or experience, or say “dark mode” or “recruiter view”. No LLM, and nothing you type leaves your browser.',
+      }));
+      setChips(DEFAULT_CHIPS);
+      if (botClear) botClear.hidden = true;
+    }
+    function clearChat(quiet) {
+      botLog.textContent = '';
+      appendWelcome();
+      setMood('happy', 1600);
+      if (!quiet) {
+        announce('Conversation cleared.');
+        (finePointer ? botInput : botPanel).focus({ preventScroll: true });
+      }
+    }
     function ask(question, intent) {
       const text = question.replace(/\s+/g, ' ').trim().slice(0, 160);
       if (!text) return;
+      if (!intent && /^(clear|reset|start over|new chat)\s*$/i.test(text)) {
+        clearChat(false);
+        return;
+      }
+      if (botClear) botClear.hidden = false;
+      const mineRow = make('div', 'bot-row from-user-row');
       const mine = make('div', 'bot-msg from-user');
       mine.append(make('span', 'sr', 'You: '), make('p', '', text));
-      botLog.append(mine);
+      mineRow.append(mine);
+      botLog.append(mineRow);
       const finish = () => {
         let answer;
         try {
-          answer = intent && ANSWERS[intent] ? ANSWERS[intent]() : answerFor(text);
+          answer = (intent && ANSWERS[intent] ? ANSWERS[intent]() : null) || answerFor(text);
         } catch (e) {
-          answer = { text: 'Something went wrong on my side. The page itself has everything, or ask Ritwik directly:', acts: emailAct() };
+          answer = { mood: 'unsure', text: 'Something went wrong on my side. The page itself has everything, or ask Ritwik directly:', acts: emailAct() };
         }
         botLog.append(messageNode(answer));
         while (botLog.children.length > 40) botLog.firstElementChild.remove();
-        scrollLogTo(mine);
-        delete bot.dataset.state;
+        setChips(answer.chips || [CHIP_SOL, CHIP_EXP, CHIP_STACK, CHIP_CONTACT]);
+        scrollLogTo(mineRow);
+        if (answer.mood === 'happy') setMood('happy', 2200);
+        else if (answer.mood === 'unsure') setMood('unsure', 2800);
+        else setMood('idle');
       };
       if (reduceMotion.matches) {
         finish();
         return;
       }
+      const typingRow = make('div', 'bot-row');
+      typingRow.setAttribute('aria-hidden', 'true');
+      typingRow.append(miniAvatar());
       const typing = make('div', 'bot-msg from-bot bot-typing');
-      typing.setAttribute('aria-hidden', 'true');
       typing.append(make('i'), make('i'), make('i'));
-      botLog.append(typing);
-      scrollLogTo(mine);
-      bot.dataset.state = 'thinking';
+      typingRow.append(typing);
+      botLog.append(typingRow);
+      scrollLogTo(mineRow);
+      setMood('thinking');
       window.setTimeout(() => {
-        typing.remove();
+        typingRow.remove();
         finish();
-      }, 420);
+      }, 360);
     }
 
     // ----- opening and closing
@@ -946,19 +1336,20 @@
       if (open) {
         if (!welcomed) {
           welcomed = true;
-          botLog.append(messageNode({
-            text: 'Hi, I’m Ardy. I know this page by heart, so ask me about Ritwik’s work, skills or experience. I search the page and point you to the answer. No LLM, and nothing you type leaves your browser.',
-          }));
+          appendWelcome();
         }
+        setMood('happy', 1500);
         // On a phone, focusing the box would pop the keyboard over the chat, so focus the panel instead.
         (finePointer ? botInput : botPanel).focus({ preventScroll: true });
-      } else if (returnFocus) {
-        botLaunch.focus({ preventScroll: true });
+      } else {
+        setMood('idle');
+        if (returnFocus) botLaunch.focus({ preventScroll: true });
       }
     }
     botLaunch.addEventListener('click', () => setOpen(botPanel.hidden, true));
     const closeButton = $('#botClose');
     if (closeButton) closeButton.addEventListener('click', () => setOpen(false, true));
+    if (botClear) botClear.addEventListener('click', () => clearChat(false));
     bot.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !botPanel.hidden) {
         e.stopPropagation();
@@ -970,7 +1361,6 @@
       ask(botInput.value);
       botInput.value = '';
     });
-    $$('#botChips [data-ask]').forEach((chip) => chip.addEventListener('click', () => ask(chip.textContent, chip.dataset.ask)));
 
     // ----- small touches: the hello bubble, a bigger bot at the top of the page, eyes that follow the pointer
     onScrollHooks.push(syncSize);
@@ -1002,7 +1392,6 @@
         });
       }, { passive: true });
     }
-    // When a phone keyboard covers the bottom of the screen, lift the chat above it.
     if (window.visualViewport) {
       const lift = () => {
         const view = window.visualViewport;
