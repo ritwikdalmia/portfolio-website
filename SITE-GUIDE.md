@@ -8,7 +8,7 @@ A static portfolio site in plain HTML, CSS and JavaScript. There is no build ste
 | --- | --- |
 | `index.html` | All of the content: summary, work cards and case studies, experience, metrics and charts, projects, skills, education, writing, contact |
 | `assets/css/style.css` | Design tokens (colours, fonts), layout, the recruiter view and the print résumé |
-| `assets/js/main.js` | View switch, theme and accent, case-study dialogs, the hero demo, scroll effects, project filters, copy-email |
+| `assets/js/main.js` | View switch, theme and accent, case-study dialogs, the hero demo, the hero network, count-up numbers, scroll effects, project filters, the corner page bot (Ardy), copy-email |
 | `assets/img/favicon.svg` | Browser tab icon |
 | `.github/workflows/static.yml` | GitHub Pages deployment through GitHub Actions. Only Option A below needs it. A branch published with "Deploy from a branch" does not carry it. |
 | `.nojekyll` | An empty file. It tells GitHub Pages to serve the files as they are when the site is published straight from a branch. |
@@ -44,6 +44,8 @@ After changing the CSS or the JavaScript, raise the number after `?v=` on the `s
 - **Links to your profiles**: LinkedIn, GitHub, GeeksforGeeks and Medium appear in the CONTACT section, the last two also in the WRITING section, and all four in the `sameAs` list near the top of the file (that list is what search engines read).
 - **Default accent colour**: change `data-accent="teal"` on the `<html>` tag to `indigo`, `coral` or `rose`. Visitors can also switch it themselves.
 - **Hero demo questions**: edit the `DEMOS` list in `assets/js/main.js`. The data there is made up for illustration.
+- **The hero network**: the rotating node graph behind the demo card is drawn on a plain 2D `<canvas>` (`#heroNet`) — no Three.js library or external download. It follows the active theme and accent colours, pauses when scrolled off screen or in a background tab, and stays still when the visitor prefers reduced motion. Delete the `<canvas>` line to remove it.
+- **The corner page bot (Ardy)**: lives in the `PAGE BOT` block near the end of `index.html`, hidden unless JavaScript runs and hidden in print (`no-print`). It indexes what is already written on the page (BM25 with simple typo tolerance plus named overview answers) and points visitors to the matching section or case study. There is no LLM and nothing typed leaves the browser. Delete that block to remove it.
 - **The résumé PDF**: the two "résumé PDF" buttons (hero and recruiter summary) open a file on Google Drive. To point them somewhere else, change both `href`s. To ship the file with the site instead, add it as `assets/resume.pdf` and use `href="assets/resume.pdf"`.
 
 ## Preview locally
