@@ -630,7 +630,6 @@ main { counter-reset: sec; }
 .s-soft { fill: var(--accent-soft); }
 .s-acc { fill: var(--t1); }
 .s-acc2 { fill: var(--t3); }
-.s-warn { fill: var(--ink); }
 .s-mute { fill: color-mix(in srgb, var(--muted) 30%, transparent); }
 .s-axis { stroke: var(--muted); stroke-width: 1.5; }
 .s-stroke { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

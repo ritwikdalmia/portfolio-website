@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <script>
     /* Light is the default. Apply a saved theme, accent and ?view=recruiter before first paint. */
     (function () {
@@ -125,7 +125,7 @@
       <li><a href="https://www.linkedin.com/in/dalmiaritwik">linkedin.com/in/dalmiaritwik</a></li>
       <li><a href="https://github.com/ritwikdalmia">github.com/ritwikdalmia</a></li>
     </ul>
-    <p class="rsum-summary">AI engineer with 2+ years building production Python systems. At PwC India I build agentic AI for a Google client team: I launched a multi-assistant agent platform on FastAPI, built LLM evaluation tooling, cut one agent’s LLM calls per query from five to two, and built a contract intelligence system that reached 90% extraction accuracy in a single iteration. Before that, at Cisco, I cut report load times from 10 minutes to under 30 seconds. MCA in Artificial Intelligence and four Claude certifications from Anthropic.</p>
+    <p class="rsum-summary">AI engineer with 2+ years building production Python systems. At PwC India I build agentic AI for a Google client team: I launched a multi-assistant agent platform on FastAPI, built LLM evaluation tooling, cut one agent’s LLM calls per query from five to two, and built a contract data labeling system that reached 90% extraction accuracy in a single iteration. Before that, at Cisco, I cut report load times from 10 minutes to under 30 seconds. MCA in Artificial Intelligence and four Claude certifications from Anthropic.</p>
     <ul class="rsum-metrics">
       <li><strong>74</strong><span>code changes authored in 2026, 69 of them merged</span></li>
       <li><strong>91.5%</strong><span>of my assigned bugs closed (43 of 47)</span></li>
@@ -237,25 +237,8 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:2">
-        <div class="wcard-art" aria-hidden="true">
-          <svg class="art-svg" viewBox="0 0 320 170">
-            <rect class="s-card" x="22" y="22" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="31" width="168" height="6" rx="3"/><circle class="s-acc" cx="280" cy="34" r="11"/><path class="s-tick" d="M275 34l4 4 7-8"/>
-            <rect class="s-card" x="22" y="56" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="65" width="132" height="6" rx="3"/><circle class="s-acc" cx="280" cy="68" r="11"/><path class="s-tick" d="M275 68l4 4 7-8"/>
-            <rect class="s-card" x="22" y="90" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="99" width="186" height="6" rx="3"/><circle class="s-warn" cx="280" cy="102" r="11"/><path class="s-tick" d="M276 98l8 8M284 98l-8 8"/>
-            <rect class="s-card" x="22" y="124" width="232" height="24" rx="8"/><rect class="s-mute" x="34" y="133" width="110" height="6" rx="3"/><circle class="s-acc" cx="280" cy="136" r="11"/><path class="s-tick" d="M275 136l4 4 7-8"/>
-          </svg>
-        </div>
-        <div class="wcard-body">
-          <p class="wcard-top mono"><span>03</span><span class="pill">Grounding</span></p>
-          <h3>Answer and citation validator</h3>
-          <p class="wcard-sum">Splits an AI-generated answer into atomic claims, checks each one against its cited sources, and shows the result as an audit dashboard.</p>
-          <p class="wcard-status">Built · in review</p>
-          <button type="button" class="wcard-cta mono" data-open-case="case-validator" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
-        </div>
-      </li>
 
-      <li class="wcard reveal" style="--i:0">
+      <li class="wcard reveal" style="--i:2">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <text class="s-sub" x="22" y="42">before</text>
@@ -266,7 +249,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>04</span><span class="pill">LLM cost</span></p>
+          <p class="wcard-top mono"><span>03</span><span class="pill">LLM cost</span></p>
           <h3>Five LLM calls down to two</h3>
           <p class="wcard-sum">Reworked a metrics agent’s pipeline so each question needs two LLM calls instead of five.</p>
           <p class="wcard-status">In production · about 40% fewer tokens</p>
@@ -274,7 +257,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:1">
+      <li class="wcard reveal" style="--i:0">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <rect class="s-mute" x="22" y="16" width="276" height="34" rx="10"/><text class="s-txt" x="160" y="37" text-anchor="middle">one file · 1,400+ lines</text>
@@ -284,7 +267,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>05</span><span class="pill">Refactor</span></p>
+          <p class="wcard-top mono"><span>04</span><span class="pill">Refactor</span></p>
           <h3>AI extractor, taken apart</h3>
           <p class="wcard-sum">Split a 1,400-line extraction monolith into focused modules and swapped headless-browser rendering for a rendering service.</p>
           <p class="wcard-status">Shipped · I led the wider refactor</p>
@@ -292,7 +275,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:2">
+      <li class="wcard reveal" style="--i:1">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <rect class="s-code" x="22" y="18" width="150" height="134" rx="12"/>
@@ -301,7 +284,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>06</span><span class="pill">Zero to one</span></p>
+          <p class="wcard-top mono"><span>05</span><span class="pill">Zero to one</span></p>
           <h3>Ask-your-data agent</h3>
           <p class="wcard-sum">The prototype that started it: plain-English questions about issue data in, SQL-backed charts out.</p>
           <p class="wcard-status">Prototype, then production</p>
@@ -309,7 +292,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:0">
+      <li class="wcard reveal" style="--i:2">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <rect class="s-card" x="36" y="14" width="150" height="142" rx="10"/>
@@ -321,15 +304,15 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>07</span><span class="pill">Document AI</span></p>
-          <h3>Contract intelligence system</h3>
-          <p class="wcard-sum">Reads contracts and amendments, scans included, and pulls out clauses, labels and entities with an LLM. I led the AI and backend work.</p>
+          <p class="wcard-top mono"><span>06</span><span class="pill">Document AI</span></p>
+          <h3>Contract data labeling</h3>
+          <p class="wcard-sum">Extracts key legal fields, clauses and entities from contracts, scans and amendments, and validates them against the source document. I led the AI and backend work.</p>
           <p class="wcard-status">90% extraction accuracy in a single iteration</p>
           <button type="button" class="wcard-cta mono" data-open-case="case-contracts" aria-haspopup="dialog">how it works <svg class="i"><use href="#i-right"/></svg></button>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:1">
+      <li class="wcard reveal" style="--i:0">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <rect class="s-card" x="22" y="18" width="276" height="28" rx="10"/><circle class="s-acc" cx="42" cy="32" r="8"/><path class="s-tick" d="M38 32l3 3 5-6"/><text class="s-txt" x="60" y="36">signed sign-in</text>
@@ -339,7 +322,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>08</span><span class="pill">Production</span></p>
+          <p class="wcard-top mono"><span>07</span><span class="pill">Production</span></p>
           <h3>Reliability, sign-in and privacy</h3>
           <p class="wcard-sum">The unglamorous half of an AI product: identity, usage analytics, privacy clean-up and the bugs that only show up in production.</p>
           <p class="wcard-status">18 changes shipped</p>
@@ -347,7 +330,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:2">
+      <li class="wcard reveal" style="--i:1">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <!-- three product tiles: a ring, a necklace, a pair of earrings -->
@@ -362,7 +345,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>09</span><span class="pill">Jewellery store</span></p>
+          <p class="wcard-top mono"><span>08</span><span class="pill">Jewellery store</span></p>
           <h3>Zevar and Zari</h3>
           <p class="wcard-sum">A complete online jewellery store built end to end on Laravel: catalogue, admin panel, payments and delivery.</p>
           <p class="wcard-status">zevarandzari.com</p>
@@ -370,7 +353,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:0">
+      <li class="wcard reveal" style="--i:2">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <rect class="s-acc" x="22" y="22" width="46" height="16" rx="8"/><rect class="s-mute" x="78" y="26" width="204" height="8" rx="4"/>
@@ -381,7 +364,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>10</span><span class="pill">NLP research</span></p>
+          <p class="wcard-top mono"><span>09</span><span class="pill">NLP research</span></p>
           <h3>Rhetorical roles in documents</h3>
           <p class="wcard-sum">For a legal knowledge-management project, labeled the role each passage plays in a document, across 54,000 documents, to improve recommendations.</p>
           <p class="wcard-status">Recommendations 25% more efficient</p>
@@ -389,7 +372,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:1">
+      <li class="wcard reveal" style="--i:0">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <text class="s-sub" x="22" y="40">before</text><text class="s-txt" x="298" y="40" text-anchor="end">10 min</text><rect class="s-mute" x="22" y="48" width="276" height="20" rx="8"/>
@@ -397,7 +380,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>11</span><span class="pill">SQL performance</span></p>
+          <p class="wcard-top mono"><span>10</span><span class="pill">SQL performance</span></p>
           <h3>Ten minutes to under thirty seconds</h3>
           <p class="wcard-sum">Reports and dashboards over millions of records took ten minutes to load. I got them under thirty seconds.</p>
           <p class="wcard-status">Cisco · 10,000+ lines of SQL tuned</p>
@@ -405,7 +388,7 @@ LIMIT 4;</code></pre>
         </div>
       </li>
 
-      <li class="wcard reveal" style="--i:2">
+      <li class="wcard reveal" style="--i:1">
         <div class="wcard-art" aria-hidden="true">
           <svg class="art-svg" viewBox="0 0 320 170">
             <rect class="s-soft" x="150" y="18" width="148" height="30" rx="15"/><rect class="s-mute" x="168" y="30" width="96" height="6" rx="3"/>
@@ -415,7 +398,7 @@ LIMIT 4;</code></pre>
           </svg>
         </div>
         <div class="wcard-body">
-          <p class="wcard-top mono"><span>12</span><span class="pill">Automation</span></p>
+          <p class="wcard-top mono"><span>11</span><span class="pill">Automation</span></p>
           <h3>Webex bot for test automation</h3>
           <p class="wcard-sum">A Python Webex bot that lets teams track projects, upload test cases and run tests from chat.</p>
           <p class="wcard-status">Cisco · 175+ test cases validated in 5 to 15 minutes</p>
@@ -490,35 +473,6 @@ LIMIT 4;</code></pre>
       </article>
     </dialog>
 
-    <dialog class="case-dialog" id="case-validator" aria-labelledby="case-validator-title">
-      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
-      <article class="case">
-        <div class="case-body">
-          <p class="case-meta mono">Grounding · evaluation</p>
-          <h3 id="case-validator-title">Answer and citation validator</h3>
-          <p class="case-where mono">PwC India · client project · 2026 · in review</p>
-          <p class="case-sum">An AI answer can read well and still be unsupported. This checks, claim by claim, whether the cited sources back it up.</p>
-          <ul class="case-points">
-            <li>Fetches live AI-generated answers together with their citations.</li>
-            <li>Decomposes each answer into <strong>atomic claims</strong>.</li>
-            <li>Verifies whether each claim is supported by the source it cites.</li>
-            <li>Renders audit dashboards so reviewers can see what is grounded and what is not.</li>
-          </ul>
-          <ul class="chips" aria-label="Tech stack">
-            <li>Python</li><li>LLMs</li><li>Claim decomposition</li><li>Grounding checks</li>
-          </ul>
-        </div>
-        <figure class="flow">
-          <figcaption class="mono">How an answer gets audited</figcaption>
-          <ol>
-            <li><strong>Answer + citations</strong><span>fetched live</span></li>
-            <li class="key"><strong>Claim decomposition</strong><span>one fact per claim</span></li>
-            <li><strong>Grounding check</strong><span>claim against cited source</span></li>
-            <li><strong>Audit dashboard</strong><span>supported · unsupported</span></li>
-          </ol>
-        </figure>
-      </article>
-    </dialog>
 
     <dialog class="case-dialog" id="case-metrics" aria-labelledby="case-metrics-title">
       <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
@@ -617,13 +571,13 @@ LIMIT 4;</code></pre>
       <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
       <article class="case">
         <div class="case-body">
-          <p class="case-meta mono">Document AI · FastAPI</p>
-          <h3 id="case-contracts-title">Contract intelligence system</h3>
+          <p class="case-meta mono">Document AI · legal validation · FastAPI</p>
+          <h3 id="case-contracts-title">Contract data labeling</h3>
           <p class="case-where mono">PwC India · client project · 2026</p>
-          <p class="case-sum">Contracts arrive as PDFs and scans. This system reads them, extracts what matters and makes it searchable. I led the AI and backend work through its second production release.</p>
+          <p class="case-sum">Contracts arrive as PDFs and scans. This system extracts key legal fields, clauses and entities and validates them against the contract for legal review. I led the AI and backend work through its second production release.</p>
           <ul class="case-points">
             <li>Built the backend in Python and FastAPI, with asynchronous REST APIs for contract ingestion, processing, search and AI analysis.</li>
-            <li>Used LLMs for clause extraction, document labeling and entity recognition, reaching <strong>90% extraction accuracy in a single iteration</strong>.</li>
+            <li>Used LLMs for contract data labeling, clause extraction and entity recognition, <strong>validating key fields legally against the source contract</strong> and reaching <strong>90% extraction accuracy in a single iteration</strong>.</li>
             <li>Designed document pipelines for OCR, chunking, semantic retrieval and structured LLM output, across unstructured and image-based legal documents.</li>
             <li>Stored data and artifacts in PostgreSQL and cloud object storage, with role-based access control to isolate tenants and roles.</li>
             <li>Automated build, test and deployment with CI/CD, and shipped amendment handling in the second release.</li>
@@ -633,12 +587,12 @@ LIMIT 4;</code></pre>
           </ul>
         </div>
         <figure class="flow">
-          <figcaption class="mono">How a contract gets read</figcaption>
+          <figcaption class="mono">How a contract gets labeled and validated</figcaption>
           <ol>
             <li><strong>Contract or amendment</strong><span>PDF or scanned image</span></li>
             <li><strong>OCR + chunking</strong><span>text out of scans, split into passages</span></li>
             <li><strong>Semantic retrieval</strong><span>the passages that matter</span></li>
-            <li class="key"><strong>LLM extraction</strong><span>clauses · labels · entities</span></li>
+            <li class="key"><strong>LLM labeling + validation</strong><span>key legal fields checked against contract</span></li>
             <li><strong>Structured output</strong><span>stored, searchable, access-controlled</span></li>
           </ol>
         </figure>
@@ -821,7 +775,7 @@ LIMIT 4;</code></pre>
               <li>Launched a multi-assistant agent platform and rebuilt it as a FastAPI plugin platform</li>
               <li>Built evaluation analytics: win/loss clustering and a data-gap engine</li>
               <li>Cut one agent’s LLM calls per query from 5 to 2, about 40% fewer tokens</li>
-              <li>Built a contract intelligence system that reached 90% extraction accuracy in a single iteration</li>
+              <li>Built contract data labeling validating key legal fields (90% extraction accuracy in one iteration)</li>
               <li>Led NL2SQL research and designed RDF knowledge graphs for semantic search</li>
             </ul>
           </div>
@@ -837,10 +791,6 @@ LIMIT 4;</code></pre>
                 <span>Groups evaluation runs into win and loss clusters, then analyses the data gaps behind them. In production.</span>
               </li>
               <li>
-                <button type="button" class="sol-open" data-open-case="case-validator" aria-haspopup="dialog">Answer and citation validator<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
-                <span>Splits an AI answer into atomic claims and checks each one against the source it cites. Built, in review.</span>
-              </li>
-              <li>
                 <button type="button" class="sol-open" data-open-case="case-metrics" aria-haspopup="dialog">Metrics agent<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
                 <span>Multi-chart answers, alerts and document export on two LLM calls per question, not five. In production.</span>
               </li>
@@ -853,8 +803,8 @@ LIMIT 4;</code></pre>
                 <span>Plain-English questions in, SQL-backed charts out, grounded in validated metadata for 300+ fields. Prototype, then production.</span>
               </li>
               <li>
-                <button type="button" class="sol-open" data-open-case="case-contracts" aria-haspopup="dialog">Contract intelligence system<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
-                <span>OCR, chunking, semantic retrieval and structured LLM output for contracts and scans. In its second production release.</span>
+                <button type="button" class="sol-open" data-open-case="case-contracts" aria-haspopup="dialog">Contract data labeling<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
+                <span>Extracts and validates key legal fields against contracts, scans and amendments. Second production release.</span>
               </li>
               <li>
                 <button type="button" class="sol-open" data-open-case="case-reliability" aria-haspopup="dialog">Reliability, sign-in and privacy<span class="sol-arrow" aria-hidden="true">&nbsp;→</span></button>
@@ -1162,7 +1112,7 @@ LIMIT 4;</code></pre>
     <div class="tools">
       <div class="tool-group reveal">
         <h3>AI and agents</h3>
-        <ul class="chips"><li>LLMs</li><li>Agentic AI</li><li>MCP</li><li>RAG</li><li>NL2SQL</li><li>Prompt engineering</li><li>LLM evaluation</li><li>Grounding checks</li><li>LangChain</li><li>Hugging Face</li></ul>
+        <ul class="chips"><li>LLMs</li><li>Agentic AI</li><li>MCP</li><li>RAG</li><li>NL2SQL</li><li>Prompt engineering</li><li>LLM evaluation</li><li>LangChain</li><li>Hugging Face</li></ul>
       </div>
       <div class="tool-group reveal">
         <h3>Backend</h3>
@@ -1399,6 +1349,6 @@ LIMIT 4;</code></pre>
 </div>
 
 <p class="sr" id="liveStatus" role="status" aria-live="polite"></p>
-<script src="assets/js/main.js?v=12" defer></script>
+<script src="assets/js/main.js?v=13" defer></script>
 </body>
 </html>

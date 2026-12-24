@@ -561,10 +561,7 @@
       speed: ['second', 'minute', 'latency', 'fast'],
       faster: ['second', 'minute', 'fast'],
       gfg: ['geeksforgeeks'],
-      grounding: ['grounding', 'citation', 'claim', 'validator'],
-      hallucination: ['grounding', 'citation', 'claim', 'unsupported'],
-      hallucinations: ['grounding', 'citation', 'claim', 'unsupported'],
-      citation: ['citation', 'claim', 'grounding', 'validator'],
+      grounding: ['grounding', 'schema', 'fallback'],
       powerbi: ['power', 'bi', 'dax'],
       bi: ['power', 'bi', 'dax'],
       devops: ['docker', 'jenkins', 'ci', 'cd'],
@@ -581,9 +578,12 @@
       research: ['anubhuti', 'nl2sql', 'research', 'rhetorical'],
       forage: ['forage', 'switzerland'],
       switzerland: ['forage', 'switzerland'],
-      legal: ['legal', 'contract', 'rhetorical'],
-      contracts: ['contract', 'clause', 'ocr'],
-      contract: ['contract', 'clause', 'ocr'],
+      legal: ['legal', 'contract', 'labeling', 'rhetorical'],
+      labeling: ['labeling', 'contract', 'legal', 'clause'],
+      validate: ['validate', 'legal', 'contract', 'labeling'],
+      validation: ['validate', 'legal', 'contract', 'labeling'],
+      contracts: ['contract', 'clause', 'labeling', 'legal', 'ocr'],
+      contract: ['contract', 'clause', 'labeling', 'legal', 'ocr'],
       forecasting: ['arima', 'forecast', 'wells', 'fargo'],
       timeseries: ['arima', 'forecast'],
       fraud: ['fraud', 'wells', 'fargo'],
@@ -921,7 +921,10 @@
           chips: [CHIP_SOL, CHIP_CLAUDE, CHIP_RESUME, CHIP_CONTACT],
         };
       },
-      pwc: () => companyAnswer(/pwc/i, [CHIP_SOL, CHIP_CISCO, CHIP_IMPACT, CHIP_STACK], [{ ask: 'solutions', label: 'see all 8 AI solutions' }], false),
+      pwc: () => {
+        const n = $$('.solutions [data-open-case]').length;
+        return companyAnswer(/pwc/i, [CHIP_SOL, CHIP_CISCO, CHIP_IMPACT, CHIP_STACK], n ? [{ ask: 'solutions', label: `see all ${n} AI solutions` }] : [], false);
+      },
       cisco: () => companyAnswer(/cisco/i, [CHIP_PWC, CHIP_EXP, CHIP_IMPACT, CHIP_STACK], [], true),
       ihub: () => companyAnswer(/anubhuti/i, [CHIP_PWC, CHIP_WRITING, CHIP_STACK, CHIP_EXP], [], true),
       claude: () => {
