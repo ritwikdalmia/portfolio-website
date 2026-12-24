@@ -1193,23 +1193,6 @@ main { counter-reset: sec; }
   .icon-btn { width: 34px; height: 34px; }
 }
 
-/* ---------- hero network: the canvas behind the demo card (drawn by main.js) ---------- */
-.hero-net {
-  position: absolute;
-  z-index: 0;
-  top: -3%;
-  right: calc(-1 * var(--gutter));
-  width: min(54%, 700px);
-  height: 106%;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
-}
-.hero-copy, .demo { position: relative; z-index: 1; }
-@media (max-width: 1040px) {
-  .hero-net { display: none; }
-}
-
 /* the hero arrives piece by piece; numbers keep their width while they count up */
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > *, .hero .demo { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
@@ -1219,10 +1202,8 @@ main { counter-reset: sec; }
   .hero-copy > :nth-child(5) { animation-delay: .28s; }
   .hero-copy > :nth-child(6) { animation-delay: .35s; }
   .hero .demo { animation-delay: .25s; }
-  .hero-net { animation: fade-in 1.6s ease .35s both; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-@keyframes fade-in { from { opacity: 0; } }
 .counting { font-variant-numeric: tabular-nums; }
 
 /* something the page bot has just pointed at */
